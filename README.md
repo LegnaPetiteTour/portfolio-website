@@ -10,7 +10,8 @@ Present engineering work through a distinctive, accessible experience that leads
 
 **Phase I — Discovery and concept development**  
 **Initiated:** 2026-12-20  
-**Status:** Concept exploration; implementation not yet authorized.
+**Activity 01 — Product Vision Definition:** Complete — [approved product vision v1.0](product-vision.md), 2026-12-22.  
+**Activity 02 — Research and Analysis:** In progress; implementation not yet authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -19,7 +20,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Establish the product vision, audience, visitor objectives, research questions and concept boundaries before advancing the full website narrative.
+**Next step:** Investigate audience expectations, comparable engineering portfolios, available project evidence, interaction value and feasibility; evaluate candidate concepts and scope against the approved vision before seeking G1 approval.
 
 ## Development approach
 

@@ -11,7 +11,7 @@ Present engineering work through a distinctive, accessible experience that leads
 **Phase I — Discovery and concept development**  
 **Initiated:** 2026-12-20  
 **Activity 01 — Product Vision Definition:** Complete — [approved product vision v1.0](product-vision.md), 2026-12-22.  
-**Activity 02 — [Research and Analysis](research-and-analysis.md):** In progress — RA-01 findings accepted; RA-02 underway. Implementation not yet authorized.
+**Activity 02 — [Research and Analysis](research-and-analysis.md):** In progress — RA-01 and RA-02 findings accepted; RA-03 underway. Implementation not yet authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -20,7 +20,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Compare professional engineering portfolios, technical project showcases and immersive experiences (RA-02), then assess project evidence, interaction value and feasibility before G1.
+**Next step:** Assess existing engineering project evidence and publication candidates (RA-03), then investigate interaction value and feasibility before G1.
 
 ## Development approach
 

@@ -83,10 +83,40 @@ These references describe particular frameworks and employers; they do not estab
 
 Retain the approved vision: engineering judgment and demonstrable competence first; research and meaningful projects second; immersive storytelling in support. A candidate visitor journey offers direct professional access and optional immersive exploration to the same evidence. This is not yet an approved experience design or implementation.
 
+## RA-02 — Comparative portfolio analysis
+
+**Research date:** 2026-12-22  
+**Disposition:** Initial findings accepted by the owner as design research; no implementation or visual design approval.
+
+### Question and method
+
+Which presentation approaches convey professional identity, technical credibility, system behaviour and functional evidence? Review public reference content across six distinct examples. These are purposeful comparisons, not ranked competitors or templates to reproduce. No standardized browser, accessibility, performance or recruitment-outcome tests were conducted.
+
+| Reference | Observed approach | Implication for the portfolio |
+| --- | --- | --- |
+| [Bruno Simon](https://bruno-simon.com/) | Navigable 3D portfolio, source code and development material | Immersion can demonstrate technical capability; do not require exploration for professional access. |
+| [Brandur Leach — Idempotency keys](https://brandur.org/idempotency-keys) | Technical analysis of transaction boundaries, failure conditions and recovery | Explain engineering decisions and limitations; provide concise entry points. |
+| [Simon Willison — Datasette](https://datasette.io/) and [source](https://github.com/simonw/datasette) | Functional tool, examples, tutorials, demonstrations and code | Enable progressive exploration and optional use of independent systems. |
+| [Bartosz Ciechanowski — Mechanical Watch](https://ciechanow.ski/mechanical-watch/) | Manipulable visualizations revealing component behaviour | Make internal system relationships visible where useful. |
+| [Josh W. Comeau — Interactive Guide to Flexbox](https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/) | Interactive technical explanations; acknowledges small-screen constraints | Interaction should clarify a concept; verify supported devices and alternatives. |
+| [Julia Evans](https://jvns.ca/) | Organized technical writing on networking, databases and other subjects | Clear explanation is professional evidence; use communication strengths in service of engineering. |
+
+### Findings and implications
+
+| ID | Finding | Implication |
+| --- | --- | --- |
+| F-08 | Immersive environments can demonstrate creative technical capability. | Retain the original landing narrative as a candidate. |
+| F-09 | Technical explanations provide context for engineering decisions. | Prefer meaningful case studies over project galleries alone. |
+| F-10 | Functional demonstrations provide an additional way to inspect technical work. | Investigate selected interactive engineering experiments. |
+| F-11 | Progressive visualization can reveal system mechanisms. | Consider visualizing system relationships and information flow. |
+| F-12 | Interactive experiences introduce device and usability trade-offs. | Preserve direct access and investigate fallbacks. |
+| F-13 | Technical communication complements implementation evidence. | Present concise, clear explanations of engineering problems. |
+
+Retain the approved product vision. Draw on these principles without reproducing any specific website. RA-04 must evaluate the value and usability of interaction; comparative observation does not establish improved hiring outcomes.
+
 ## Remaining investigations
 
-- RA-02 — Comparative portfolio analysis.
 - RA-03 — Engineering evidence analysis.
 - RA-04 — Interactive experience research.
-- RA-05 — Feasibility and constraints.
+- RA-05 — Feasibility and constraints, including optional Microsoft 365 professional workspace and possible independent Microsoft Graph integration research. No portfolio dependency, subscription or integration approved by this record.
 - RA-06 — Research synthesis and concept/scope evaluation before G1.

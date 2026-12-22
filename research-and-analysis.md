@@ -114,9 +114,60 @@ Which presentation approaches convey professional identity, technical credibilit
 
 Retain the approved product vision. Draw on these principles without reproducing any specific website. RA-04 must evaluate the value and usability of interaction; comparative observation does not establish improved hiring outcomes.
 
+## RA-03 — Engineering evidence analysis
+
+**Research date:** 2026-12-22  
+**Disposition:** Findings and decisions D-01–D-05 accepted by the owner; publication qualification remains outstanding.
+
+### Evidence and limitations
+
+- [Miktos Lab baseline](https://github.com/LegnaPetiteTour/Miktos_Lab_Notebook/tree/654052c8d14c400d29703dde6b9be02ed2bdb97d): EXP-001 specification, design, implementation, tests and findings were inspected. Java/SQLite persistence, normalized requests, retry/conflict handling, transactions, constraints and rollback support a bounded local idempotency experiment. Historical records report 27 passing tests, 20 further concurrency-test runs and an independent-process probe. These results were not rerun in RA-03. The 27 declared test methods include a trivial setup test; test volume is not independent evidence of quality. Strict XML parsing of the pinned POM found a leading newline before its declaration; correct and verify in a clean build before publishing, without claiming Maven failed. Complete outstanding reproducibility/closure work and disclose limits (no distributed exactly-once or production readiness claim).
+- XP-001: retain as foundational historical exploration; documented 24 automated and 13 manual checks were not rerun. Accessibility, mobile qualification and GPU resource reclamation have not been established.
+- [XP-002 historical checkpoint](https://github.com/LegnaPetiteTour/Miktos_Lab_Notebook/tree/f9b6b49ba6ecd668d6c4352a3611f8a82811627c/03-fun-lab/personal-website/experience-prototypes/XP-002-geometric-wave-landing): preserve rendering and interaction lessons, not the implementation baseline. README's earlier checkpoint and 261 tests do not qualify subsequent changes. Recorded single-run callback timings are not GPU or display frame-rate evidence. Reconcile historical claims before any public case study.
+- Autonomous energy and information systems remain conceptual; integration, distributed reliability and production operation are development areas, not demonstrated competencies.
+
+### Findings and accepted decisions
+
+| ID | Finding / implication |
+| --- | --- |
+| F-14 | EXP-001 is the leading candidate case study (D-01). |
+| F-15 | Qualify reproducibility and close outstanding issues before presenting verified claims (D-02). |
+| F-16 | Assess tests, architecture and documentation by decision value and risk reduction rather than count (D-04). |
+| F-17 | XP-001 is an internal learning reference (D-03). |
+| F-18 | XP-002 is historical evidence; extract lessons and avoid inheriting complexity or stale claims (D-03). |
+| F-19 | Distinguish established evidence from integration/distributed-system development goals. |
+| F-20 | Research autonomous energy/information systems and optional Microsoft 365 integration independently (D-05); neither is an initial release prerequisite. |
+
+No modifications to Miktos Lab or qualification runs were performed in this investigation.
+
+## RA-04 — Interactive experience research
+
+**Research date:** 2026-12-22  
+**Disposition:** Findings F-21–F-27 accepted by the owner; detailed experience design and implementation remain unauthorized.
+
+### Research and implications
+
+- [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) and [progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/): provide clear feedback, user control and immediate access to frequent tasks; progressively reveal technical detail.
+- [Bret Victor — Explorable Explanations](https://worrydream.com/ExplorableExplanations/): interactive models can support understanding of a system's behaviour.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions): provide keyboard-accessible navigation and reduced-motion alternatives; 2.3.3 is AAA and a useful design principle regardless of eventual conformance target.
+- [Core Web Vitals](https://web.dev/articles/vitals): candidate reference benchmarks LCP <= 2.5 s, INP <= 200 ms, CLS <= 0.1 at the 75th percentile (mobile and desktop separately); formal targets later.
+
+Candidate experience: activation (dormant graphite cubic surface and click-induced concentric ripples), connection (sparks and transient geometric signal trails), transformation (white surface and restrained communication among a few cubes), understanding (selected engineering work and profile), opportunity (professional contact). The immersive path remains optional; direct navigation to professional information is accessible from entry. Work progressively exposes problem, research, design, implementation, verification and limitations; optional exploratory or experimental interactions serve technical explanations. About and Contact prioritize clarity. Detailed sequences, visual design, scope, architecture and acceptance criteria remain for later gates.
+
+| ID | Finding / implication |
+| --- | --- |
+| F-21 | Interaction must serve a narrative, exploratory or experimental purpose. |
+| F-22 | Immersive and direct journeys should coexist. |
+| F-23 | Progressive disclosure supports different levels of technical interest. |
+| F-24 | Narrative consistency does not require uniform visual or technical treatment. |
+| F-25 | Selected demonstrations can help explain engineering concepts and behaviour. |
+| F-26 | Accessibility and performance constrain interactive design. |
+| F-27 | The narrative should facilitate genuine professional engagement. |
+
+No visitor studies, device testing or performance/accessibility qualification of the proposed experience were performed; employment effects remain unestablished.
+
 ## Remaining investigations
 
-- RA-03 — Engineering evidence analysis.
-- RA-04 — Interactive experience research.
-- RA-05 — Feasibility and constraints, including optional Microsoft 365 professional workspace and possible independent Microsoft Graph integration research. No portfolio dependency, subscription or integration approved by this record.
+- RA-05 — Feasibility and constraints, including optional Microsoft 365 professional workspace and independent Microsoft Graph integration research; no subscription or portfolio dependency approved.
+- RA-05 additional owner-proposed research candidate (2026-12-22): privacy-preserving portfolio interaction analytics as an independent engineering case and improvement feedback loop. Assess purpose-limited events (activation, completion, coarse interaction counts, active duration and navigation), approximate geographic aggregates only if justified, data quality, consent/applicable law, retention and disclosure risks, storage/processing alternatives, and reproducible R analysis with optional public aggregate visualization. Compare no instrumentation, managed privacy-oriented analytics and a bounded custom pipeline. No collection, public live feed, individual tracking, backend, vendor, schema or implementation approved; avoid raw visitor-level publication, precise geolocation, unnecessary identifiers and linkability to contact information. Consider delayed/suppressed small aggregates and synthetic test data; validate privacy before collection. The public portfolio and its essential journeys must not depend on analytics. No assumption that traffic is sufficient for statistical inference. Preserve the product vision until scope review.
 - RA-06 — Research synthesis and concept/scope evaluation before G1.

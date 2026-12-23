@@ -166,13 +166,12 @@ Candidate experience: activation (dormant graphite cubic surface and click-induc
 
 No visitor studies, device testing or performance/accessibility qualification of the proposed experience were performed; employment effects remain unestablished.
 
-## Remaining investigations
+## RA-05 — Feasibility and constraints
 
-- RA-05 — Feasibility and constraints, including optional Microsoft 365 professional workspace and independent Microsoft Graph integration research; no subscription or portfolio dependency approved.
-- RA-05 — Evaluate the owner-endorsed Interactive Systems Observatory concept below (supersedes the earlier audience-analytics candidate).
-- RA-06 — Research synthesis and concept/scope evaluation before G1.
+**Research date:** 2026-12-22  
+**Disposition:** Preliminary findings F-28–F-37 accepted by the owner; unresolved technical questions retained. This is documentation-based feasibility research, not measured qualification, stack selection, scope approval or authorization for a spike.
 
-### RA-05 candidate concept — Interactive Systems Observatory
+### Candidate concept — Interactive Systems Observatory
 
 **Disposition:** Owner endorsed the revised direction; feasibility, release scope, requirements and implementation remain subject to the decision gates. This replaces the earlier visitor-analytics proposition; the object of study is the system, not the visitor.
 
@@ -191,3 +190,36 @@ No visitor studies, device testing or performance/accessibility qualification of
 - Accessibility: visitors who bypass the immersive sequence can use a clearly labeled predefined experiment or equivalent accessible controls; essential navigation is independent of experiment state.
 
 **Feasibility question:** Can one small, coherent experience generate inspectable system events and support one useful scenario comparison without excessive rendering, state, instrumentation, storage, verification or maintenance complexity? Compare aggregate-only observations, a bounded local event record and separate simulation use, including the option to defer the Observatory. Assess supported devices, event volume, determinism, performance, accessibility and implementation effort. No technology, schema, replay engine, backend, additional page, data collection or release commitment approved by this record.
+
+
+### Feasibility findings
+
+| ID | Finding / implication |
+| --- | --- |
+| F-28 | Static, browser-executed delivery is a viable candidate in principle; actual compatibility and performance remain unverified. |
+| F-29 | Evaluate instanced geometry and render-on-demand for the calm/active surface. Three.js is a strong candidate, Babylon.js an alternative; Canvas 2D may provide a simplified alternative. Native WebGL and Unreal introduce greater complexity for the intended browser experience. No stack selected. |
+| F-30 | Prefer meaningful system events and shared behavioural definitions over duplicated instrumentation or per-cube/per-frame records. Compare animation instrumentation, independent model and a bounded hybrid approach. |
+| F-31 | Prefer one bounded local experiment to premature distributed infrastructure. Candidate: compare signal arrival and processing capacity, with documented queue assumptions and distinct observed versus simulated values. |
+| F-32 | Scenario comparison requires controlled inputs, initial conditions, model parameters/version, relevant randomness and a simulation clock independent of display refresh. Full scene replay can be deferred. |
+| F-33 | Browser-based descriptive analysis can complement independently authored reproducible R/Quarto reports; no R server required for static publications. |
+| F-34 | Investigate WCAG 2.2 AA and reduced motion; direct keyboard-accessible navigation, non-colour-only cues, device/frame/input/resource measurements, context/fallback behaviour and privacy review constrain design. |
+| F-35 | Microsoft 365 is optional independent professional infrastructure; Graph integration is separate research requiring justified least-privilege access. |
+| F-36 | Static hosting and local computation may avoid dedicated server expenses; compare GitHub Pages and Cloudflare Pages within applicable limits. Development/maintenance time remains a primary constraint. |
+| F-37 | Observatory must grow incrementally and not obstruct delivery of essential professional content. |
+
+### References and constraints
+
+- [Three.js instanced mesh](https://threejs.org/docs/pages/InstancedMesh.html), [on-demand rendering](https://threejs.org/manual/pages/rendering-on-demand.html), [MDN WebGL practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices): investigate batching, visual quality, inactive rendering, resource disposal and device variability.
+- [MDN requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame), [Math.random](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random), [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API): separate model and rendering time; preserve random decisions or control randomness; introduce workers only if profiling justifies overhead.
+- [Quarto dashboards](https://quarto.org/docs/dashboards/): static publication is possible; optional backend is not necessary for initial analysis.
+- Accessibility/performance references and candidate benchmarks are in RA-04. [Canadian privacy regulator's data minimization guidance](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_collection/): session-local experiment state reduces data exposure; review actual hosting, logs, export and applicable obligations before release; no compliance claim.
+- [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [static asset pricing](https://developers.cloudflare.com/pages/functions/pricing/): investigate eligible static hosting, provider terms, quotas and custom domains before selection.
+- [Microsoft Canada business pricing](https://www.microsoft.com/en-ca/microsoft-365/business/with-teams-plans-and-pricing), [Graph permissions](https://learn.microsoft.com/en-us/graph/permissions-overview): Business Basic with Teams CAD 9.50/user/month paid yearly (CAD 114/year before tax, annual auto-renewal), Standard CAD 19, Premium CAD 29.80 on the same basis as researched 2026-12-22. Basic includes web/mobile Office apps, domain email and Teams; desktop Office not included. Reconfirm at procurement; no subscription or integration approved. Domain registration and any server charges remain unquoted.
+
+### Outstanding evidence
+
+Visual fidelity on supported hardware, actual frame timing and input response, dormant behaviour and resource lifecycle, bounded event volume and model/renderer agreement, reproducible comparisons, accessible non-immersive path, data provenance/privacy, hosting suitability and workload/cost remain unresolved. EXP-001 publication qualification remains outstanding (RA-03). No new prototypes, benchmarks, recruiter tests or accessibility audits were performed.
+
+## Remaining investigation
+
+- RA-06 — Research synthesis and concept/scope evaluation before G1.

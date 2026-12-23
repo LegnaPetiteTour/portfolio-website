@@ -13,7 +13,8 @@ Present engineering work through a distinctive, accessible experience that leads
 **Phase I:** Complete — [Product Vision v1.0](product-vision.md) and [Research and Analysis / G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision).  
 **Activity 01 — Experience concept and narrative (ED-01):** Accepted — [Concept and Experience](concept-and-experience.md).  
 **Activity 02 — Information architecture (ED-02):** Accepted — primary navigation: Work, Lab, About, Contact ([decisions](concept-and-experience.md#ed-02--information-architecture)).  
-**Activity 03 — Visitor journeys (ED-03):** Underway. Implementation not yet authorized.
+**Activity 03 — Visitor journeys (ED-03):** Accepted — [decisions](concept-and-experience.md#ed-03--visitor-journeys).  
+**Activity 04 — Creative and visual direction (ED-04):** Underway. Implementation not yet authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -22,7 +23,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Define and review audience-specific visitor journeys (ED-03); then develop visual direction, interaction behaviour, prioritized requirements and acceptance criteria before G2.
+**Next step:** Define and review the shared visual language, storyboard and section treatments (ED-04); then develop interaction behaviour, prioritized requirements and acceptance criteria before G2.
 
 ## Development approach
 

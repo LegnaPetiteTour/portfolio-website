@@ -1,7 +1,7 @@
 # Concept and Experience — Portfolio Website
 
 **Phase:** II — Experience and Requirements Design  
-**Status:** In progress — ED-01 and ED-02 accepted; ED-03 underway  
+**Status:** In progress — ED-01 through ED-03 accepted; ED-04 underway  
 **Owner:** Angel  
 **Baseline:** [Product Vision v1.0](product-vision.md) and [G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision)  
 **Method:** [Repository working instructions](AGENTS.md)
@@ -96,9 +96,48 @@ The hierarchy describes content relationships, not page counts, URLs, software c
 | IA-06 | Combine direct primary, contextual and external navigation. |
 | IA-07 | Avoid redundant primary sections and omit deferred conditional capabilities. |
 
+## ED-03 — Visitor journeys
+
+**Disposition:** Accepted by Angel, 2026-12-23 (UJ-01–UJ-07).
+
+### Audience and journey models
+
+The journeys are conceptual hypotheses informed by PV-02 and RA-01; no observed recruiter or visitor behaviour is claimed. These are paths through content, not tracked profiles, access modes or required sequences. Visitors may move freely among them.
+
+| Journey | Typical intent and candidate path | Desired outcome |
+| --- | --- | --- |
+| Professional | Recruiter/manager: direct entry → About and/or Work → case overview → Contact, as desired. | Identify professional direction and credible evidence efficiently; no immersion prerequisite. |
+| Technical | Engineer/manager/architect: Home or shared case link → Work → case study → implementation, verification, limitations and source → related Lab or independent repository. | Independently assess engineering reasoning and evidence. |
+| Experimental | Curious visitor/collaborator/technical audience: optional introduction → meaningful events → transformation or voluntary exit → Lab → observation → scenario comparison → interpretation/related Work. | Understand how inputs produce system behaviour and how changing conditions affects outcomes. |
+
+Home-to-Lab continuity: the completed introduction may invite the visitor to explore the experiment just created, while Work, About and Contact remain equally accessible. The Lab can use meaningful current-session input, including a partial experiment if suitable and explicitly identified; otherwise offer a clearly labeled sample. The invitation, partial-input eligibility and exact state semantics remain open for interaction design.
+
+### Alternative paths and candidate validation tasks
+
+| Scenario | Intended experience |
+| --- | --- |
+| Direct entry or shared project link | Reach the requested professional content without a compulsory introduction. |
+| Interruption or voluntary exit | Preserve navigation; investigate useful partial data and same-session return, and clear explicit renewal. |
+| Lab without usable experiment | Offer sample input; distinguish observed, derived and simulated outcomes. |
+| Reduced motion, keyboard/touch or unavailable 3D | Maintain essential content and appropriate alternative interaction; investigate equivalent experimental access. |
+| Lab deferred | Essential professional journeys remain complete and independent. |
+
+Candidate journey-based verification: identify professional direction (PV-07's provisional 30-second indicator) and find contact; inspect case study implementation evidence; understand one bounded scenario comparison; access essential content without immersion; continue after interrupted or unavailable rendering. Formal criteria and test environments are later work.
+
+### Accepted decisions
+
+| ID | Decision |
+| --- | --- |
+| UJ-01 | Professional, technical and experimental journeys without fixed visitor profiling. |
+| UJ-02 | Direct entry and visitor freedom throughout. |
+| UJ-03 | Progressive technical exploration from summaries to independently inspectable evidence. |
+| UJ-04 | Meaningful Home-to-Lab continuity using the current experiment. |
+| UJ-05 | Clearly labeled sample when no usable current experiment exists. |
+| UJ-06 | Support interruptions, deep links, alternate inputs, reduced motion and rendering fallback. |
+| UJ-07 | Validate meaningful visitor outcomes rather than isolated interface elements alone. |
+
 ## Remaining activities
 
-- ED-03 — Visitor journeys.
 - ED-04 — Creative and visual direction.
 - ED-05 — Interaction design.
 - ED-06 — Functional requirements.

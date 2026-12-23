@@ -1,7 +1,7 @@
 # Concept and Experience — Portfolio Website
 
 **Phase:** II — Experience and Requirements Design  
-**Status:** In progress — ED-01 through ED-03 accepted; ED-04 underway  
+**Status:** In progress — ED-01 through ED-04 accepted; ED-05 underway  
 **Owner:** Angel  
 **Baseline:** [Product Vision v1.0](product-vision.md) and [G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision)  
 **Method:** [Repository working instructions](AGENTS.md)
@@ -37,7 +37,7 @@ Acts I–IV form an optional finite introduction. Acts V–VI describe narrative
 | About | Discover the engineer; professional direction, academic development, transferable skills and engineering philosophy grounded in evidence. |
 | Contact | Establish an actual professional connection with minimal friction; independent of experiment state. |
 
-Use a shared geometric, spatial and tonal language without reproducing the same interaction everywhere. Landing is atmospheric; Work is structured and analytical; Lab is investigative; About is human and restrained; Contact is direct. Visual references are conceptual only; no final design or technology is approved.
+Use a shared geometric, spatial and tonal language without reproducing the same interaction everywhere. Landing is atmospheric; Work is structured and analytical; Lab is investigative; About is human and restrained; Contact is direct. Visual references are conceptual only; ED-04 defines the accepted direction, not final design assets or technology.
 
 ### Return and renewal
 
@@ -136,9 +136,56 @@ Candidate journey-based verification: identify professional direction (PV-07's p
 | UJ-06 | Support interruptions, deep links, alternate inputs, reduced motion and rendering fallback. |
 | UJ-07 | Validate meaningful visitor outcomes rather than isolated interface elements alone. |
 
+## ED-04 — Creative and visual direction
+
+**Disposition:** Accepted by Angel, 2026-12-23 (VD-01–VD-07). The palette is a starting point, not a fixed production specification; colours may evolve during building and validation while preserving the accepted direction.
+
+### Visual language and intent
+
+Emergence through interaction expresses the ED-01 narrative: a dormant modular system responds, communicates, transforms and becomes understandable. Architectural minimalism, industrial materiality, Swiss editorial composition and scientific visualization provide a coherent visual vocabulary. Avoid cyberpunk styling, excessive neon, continuous decorative motion, gratuitous technical indicators and unnecessary rendering complexity. Engineering evidence takes precedence over spectacle.
+
+| Candidate colour | Reference value | Purpose |
+| --- | --- | --- |
+| Deep graphite | `#0E1013` | Dormant environment and depth |
+| Charcoal | `#24282D` | Structural surfaces |
+| Steel grey | `#858D96` | Secondary geometry/information |
+| Porcelain | `#F1F2F3` | Transformed surfaces and editorial areas |
+| Pure light | `#FFFFFF` | Activation and luminous emphasis |
+| Signal blue | `#739AB7` | Restrained communication accent |
+
+These are exploratory reference values, not design tokens or verified contrast combinations. Refine them through visual, accessibility and feasibility evaluation; meaningful information must not rely on colour alone.
+
+### Spatial and editorial treatment
+
+Regular cubic geometry, matte/satin material, directional asymmetric lighting, volumetric shadows and three-quarter perspective communicate solidity and depth. Subtle camera movement supports immersion without becoming a prerequisite for using the interface. The surface is a responsive geometric system, not an ocean simulation. Exact materials, geometry, camera choreography and rendering techniques remain design/feasibility decisions.
+
+The visual storyboard follows ED-01 Acts I–IV: calm graphite → localized ripple and activation → sparse transient communication and progressive transformation → predominantly white, with three or four modules communicating sequentially and primary destinations prominent. Surface activation concludes at transformation completion; direct navigation remains available throughout. Timing, probabilities and thresholds remain open.
+
+| Destination | Visual treatment |
+| --- | --- |
+| Work | Structured editorial case studies; diagrams and evidence over decoration. |
+| Lab | Scientific/technical information hierarchy; distinguish observed, derived and simulated data. |
+| About | Human, restrained editorial presentation grounded in actual qualifications and experience. |
+| Contact | Minimal, direct professional connection. |
+
+Use neutral sans-serif typography, monospaced technical text where useful, structured grids, deliberate spacing and functional icons. Font selection, layout dimensions and visual references are preliminary. Motion conveys causality, propagation, activation, communication, state change or spatial depth; remove movement that serves no meaningful experiential purpose. Respect reduced-motion and accessible alternatives.
+
+### Accepted decisions
+
+| ID | Decision |
+| --- | --- |
+| VD-01 | Architectural, industrial, Swiss editorial and scientific visual identity. |
+| VD-02 | Graphite-to-white narrative with restrained blue accents; reference palette may evolve during implementation. |
+| VD-03 | Modular cubic geometry, dramatic directional lighting and subtle camera movement. |
+| VD-04 | Four-act visual progression of the optional landing experience. |
+| VD-05 | Distinct but coherent visual environments for Work, Lab, About and Contact. |
+| VD-06 | Restrained typography and structured editorial composition. |
+| VD-07 | Purpose-driven motion rather than decorative animation. |
+
+Professional credibility, narrative coherence and differentiation are intended outcomes, not validated results. Accessibility, rendering performance, implementation simplicity and maintainability require subsequent evaluation. No final assets, layouts, production technology or technical feasibility claims are approved by this activity.
+
 ## Remaining activities
 
-- ED-04 — Creative and visual direction.
 - ED-05 — Interaction design.
 - ED-06 — Functional requirements.
 - ED-07 — Non-functional requirements.

@@ -11,7 +11,8 @@ Present engineering work through a distinctive, accessible experience that leads
 **Phase II — Experience and requirements design**  
 **Initiated:** 2026-12-23  
 **Phase I:** Complete — [Product Vision v1.0](product-vision.md) and [Research and Analysis / G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision).  
-**Activity 01 — Experience concept and narrative:** Underway. Implementation not yet authorized.
+**Activity 01 — Experience concept and narrative (ED-01):** Accepted — [Concept and Experience](concept-and-experience.md).  
+**Activity 02 — Information architecture (ED-02):** Underway. Implementation not yet authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -20,7 +21,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Define and review the whole-site narrative and experience concept; then develop visitor journeys, information architecture, interaction behaviour, prioritized requirements and acceptance criteria before G2.
+**Next step:** Define and review the content hierarchy, navigation and relationships (ED-02); then develop visitor journeys, visual direction, interaction behaviour, prioritized requirements and acceptance criteria before G2.
 
 ## Development approach
 

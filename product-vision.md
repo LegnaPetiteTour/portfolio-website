@@ -5,7 +5,7 @@
 **Owner:** Angel  
 **Phase:** I — Discovery and concept development  
 **Activity:** 01 — Product Vision Definition  
-**Status:** Approved product vision baseline; G1 remains pending.  
+**Status:** Approved product vision baseline; see the [G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision) for discovery disposition.  
 **Governing standard:** [FND-002 v1.0](AGENTS.md)
 
 ## Executive vision

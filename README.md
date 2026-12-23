@@ -8,19 +8,19 @@ Present engineering work through a distinctive, accessible experience that leads
 
 ## Current phase
 
-**Phase I — Discovery and concept development**  
-**Initiated:** 2026-12-20  
-**Activity 01 — Product Vision Definition:** Complete — [approved product vision v1.0](product-vision.md), 2026-12-22.  
-**Activity 02 — [Research and Analysis](research-and-analysis.md):** In progress — RA-01 through RA-05 findings accepted; RA-06 underway. Implementation not yet authorized.
+**Phase II — Experience and requirements design**  
+**Initiated:** 2026-12-23  
+**Phase I:** Complete — [Product Vision v1.0](product-vision.md) and [Research and Analysis / G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision).  
+**Activity 01 — Experience concept and narrative:** Underway. Implementation not yet authorized.
 
 | Decision gate | Status |
 | --- | --- |
-| G1 — Purpose, research, concept and scope | Pending |
+| G1 — Purpose, research, concept and scope | Approved — 2026-12-23 ([decision](research-and-analysis.md#g1--discovery-and-concept-decision)) |
 | G2 — Experience, requirements and acceptance criteria | Pending |
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Synthesize evidence, compare concepts and propose the initial scope (RA-06) for owner review before G1.
+**Next step:** Define and review the whole-site narrative and experience concept; then develop visitor journeys, information architecture, interaction behaviour, prioritized requirements and acceptance criteria before G2.
 
 ## Development approach
 

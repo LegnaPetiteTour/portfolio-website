@@ -2,7 +2,7 @@
 
 **Phase:** I — Discovery and concept development  
 **Activity:** 02 — Research and Analysis  
-**Status:** In progress  
+**Status:** Complete — G1 approved 2026-12-23  
 **Baseline:** [Product Vision v1.0](product-vision.md)  
 **Method:** [Repository working instructions](AGENTS.md)
 
@@ -220,6 +220,54 @@ No visitor studies, device testing or performance/accessibility qualification of
 
 Visual fidelity on supported hardware, actual frame timing and input response, dormant behaviour and resource lifecycle, bounded event volume and model/renderer agreement, reproducible comparisons, accessible non-immersive path, data provenance/privacy, hosting suitability and workload/cost remain unresolved. EXP-001 publication qualification remains outstanding (RA-03). No new prototypes, benchmarks, recruiter tests or accessibility audits were performed.
 
-## Remaining investigation
+## RA-06 — Research synthesis and concept evaluation
 
-- RA-06 — Research synthesis and concept/scope evaluation before G1.
+**Disposition:** Accepted by Angel on 2026-12-23 together with G1. This synthesis reviews RA-01–RA-05; it adds no measured performance, audience or qualification results.
+
+### Alternatives and selection
+
+| Concept | Benefits | Trade-off and disposition |
+| --- | --- | --- |
+| A — Conventional engineering portfolio | Direct access, evidence, achievable scope | Limited experiential differentiation; retain as independently valuable fallback. |
+| B — Immersive portfolio | Distinctive narrative and visual identity | Interaction risks remaining decorative; retain useful narrative principles. |
+| C — Participatory engineering portfolio | Professional evidence plus meaningful narrative, exploratory and experimental interaction | Conditional feasibility and scope discipline required; selected. |
+| D — Comprehensive engineering simulation platform | Extensive research and integration potential | High complexity and operational risk; defer to independent research/future evolution. |
+
+Qualitative comparison against PV-07 prioritizes engineering credibility and professional positioning, then UX/accessibility, technical quality, sustainability and visual differentiation. No empirical comparative scores or hiring-outcome claims are supported. Concept C combines credible engineering projects with an optional immersive narrative and Interactive Systems Observatory. The visitor's experimental inputs provide a connection between experience and engineering investigation, without profiling the visitor.
+
+### Approved discovery scope
+
+| Level | Disposition |
+| --- | --- |
+| Essential professional product | Profile and engineering direction; curated work; at least one qualified case study (EXP-001 leading candidate); inspectable technical evidence/source links; direct accessible navigation; professional contact; responsive presentation. Independently deliverable even if advanced experiences are deferred. |
+| Distinctive initial experience | Conditional on subsequent experience/requirements and feasibility approval: one coherent dormant-to-active graphite/white geometric narrative, controlled ripples and bounded signal communication; observe meaningful session-local experimental events and compare one bounded scenario; accessible alternative or predefined example. No promise of full scene replay or production network functionality. |
+| Future or independent work | Advanced simulations/replay, additional experiments, R publications, autonomous energy/information projects, real backend and Microsoft Graph integrations, multilingual experiences and other extensions. Microsoft 365 professional operations remain independent and optional. |
+
+First Observatory candidate: use a documented bounded representation of the visitor's inputs to compare simulated arrival rates and processing capacity, inspect backlog and explain assumptions. Preserve data provenance and distinguish observed events, derived metrics and simulated outcomes. This remains a design candidate, not an implementation commitment.
+
+### Consistency review and unresolved evidence
+
+- Direct access and optional immersion coexist; visual consistency does not require uniform implementation. Use one coherent behavioural source where appropriate; avoid duplicating logic, unnecessary instrumentation or visitor profiling.
+- Independent projects retain their lifecycles; Miktos Lab is not the portfolio's identity. XP-001/XP-002 are historical references. EXP-001 must still be qualified, including reproducibility and limitations, before presenting verified claims.
+- The Observatory refines the existing PV-05/PV-06 exploratory and experimental capabilities; no substantive amendment to Product Vision v1.0 is required.
+- Phase II resolves detailed narrative, visitor journeys, content/information architecture, event semantics, experimental boundaries, supported environments, prioritized requirements and acceptance criteria. Phase III resolves stack, model/renderer responsibilities, resource limits, bounded feasibility evidence, deployment/cost and verification plan. Privacy and accessibility must be evaluated before release. Recruiter usability and hiring-outcome effects remain unverified.
+- No production implementation, dependencies, scaffolding, procurement or feasibility spike is authorized by this gate.
+
+### G1 — Discovery and concept decision
+
+**Outcome:** Approved  
+**Date:** 2026-12-23  
+**Decision owner:** Angel  
+**Evidence:** [Product Vision v1.0](product-vision.md), RA-01–RA-06 in this record and the [governing standard](AGENTS.md).
+
+| ID | Approved decision |
+| --- | --- |
+| G1-01 | Retain Product Vision v1.0 and professional employment-oriented purpose. |
+| G1-02 | Accept the consolidated research and its stated limitations. |
+| G1-03 | Adopt Concept C — Participatory Engineering Portfolio. |
+| G1-04 | Prioritize the essential professional product; immersion and one bounded Observatory experiment remain subject to validated feasibility and subsequent gates. |
+| G1-05 | Keep advanced simulations, independent applications and professional infrastructure outside mandatory initial delivery. |
+| G1-06 | Preserve accessibility, privacy, engineering credibility, maintainability and proportionate complexity. |
+| G1-07 | Authorize Phase II — Experience and Requirements Design. G2, G3 and G4 remain pending. |
+
+Unresolved risks are retained above and in RA-03/RA-05. Reopen G1 if material purpose or scope changes. README identifies the next authorized activity.

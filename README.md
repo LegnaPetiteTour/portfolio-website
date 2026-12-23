@@ -20,7 +20,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Evaluate feasibility and constraints (RA-05), including optional professional workspace and privacy-preserving interaction analytics research, then synthesize findings before G1.
+**Next step:** Evaluate feasibility and constraints (RA-05), including optional professional workspace and the candidate Interactive Systems Observatory (session-local experimental system data, not visitor analytics), then synthesize findings before G1.
 
 ## Development approach
 

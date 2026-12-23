@@ -169,5 +169,25 @@ No visitor studies, device testing or performance/accessibility qualification of
 ## Remaining investigations
 
 - RA-05 — Feasibility and constraints, including optional Microsoft 365 professional workspace and independent Microsoft Graph integration research; no subscription or portfolio dependency approved.
-- RA-05 additional owner-proposed research candidate (2026-12-22): privacy-preserving portfolio interaction analytics as an independent engineering case and improvement feedback loop. Assess purpose-limited events (activation, completion, coarse interaction counts, active duration and navigation), approximate geographic aggregates only if justified, data quality, consent/applicable law, retention and disclosure risks, storage/processing alternatives, and reproducible R analysis with optional public aggregate visualization. Compare no instrumentation, managed privacy-oriented analytics and a bounded custom pipeline. No collection, public live feed, individual tracking, backend, vendor, schema or implementation approved; avoid raw visitor-level publication, precise geolocation, unnecessary identifiers and linkability to contact information. Consider delayed/suppressed small aggregates and synthetic test data; validate privacy before collection. The public portfolio and its essential journeys must not depend on analytics. No assumption that traffic is sufficient for statistical inference. Preserve the product vision until scope review.
+- RA-05 — Evaluate the owner-endorsed Interactive Systems Observatory concept below (supersedes the earlier audience-analytics candidate).
 - RA-06 — Research synthesis and concept/scope evaluation before G1.
+
+### RA-05 candidate concept — Interactive Systems Observatory
+
+**Disposition:** Owner endorsed the revised direction; feasibility, release scope, requirements and implementation remain subject to the decision gates. This replaces the earlier visitor-analytics proposition; the object of study is the system, not the visitor.
+
+**Purpose:** The visitor's interaction with the immersive surface generates an experimental dataset from which system behaviour can be observed, explained, analyzed and explored under alternative conditions. The portfolio remains primarily a professional engineering showcase. Narrative participation is optional; direct professional access remains available.
+
+**Candidate journey:** Activate the surface; observe ripples, sparks, communication and transformation; optionally inspect the resulting experiment; compare scenarios or explore a relevant engineering case; access professional work, profile and contact independently. The experience should connect abstract interaction to meaningful engineering evidence without requiring every section to share a simulation.
+
+**Candidate data and investigations:**
+
+- Inputs: affected surface coordinates or cube identities, interaction order and relative timing.
+- System behaviour: ripple extent and displacement, distinct affected cubes, overlapping waves, spark generation, signal routes, communication and state transitions. Record only justified measurements at proportionate granularity, not every rendered frame by default.
+- Evaluation: observed events, derived metrics and explicitly simulated outcomes must remain distinguishable. Do not represent simulated network delivery, capacity or routing as measurements of a real distributed system.
+- Candidate experiments: compare the same logical operation and retry (idempotency, with a possible link to qualified EXP-001); compare arrival and processing rates (queueing, congestion, backpressure); investigate path selection and recovery. These are examples for feasibility review, not commitments.
+- Reproducibility: investigate bounded replay of input sequences with controlled parameters and randomness; compare outcomes using documented assumptions. Consider exportable experimental data and reproducible R/Quarto analysis where justified. RStudio, a public dashboard, real-time streaming and external services are not required.
+- Privacy: investigate keeping experiment state local and ephemeral by default, with reset and optional explicit export. No visitor profiling, traffic analytics, geography, cross-session tracking, contact-data linkage or centralized collection is part of this concept. Evaluate actual hosting/logging and export boundaries separately before release.
+- Accessibility: visitors who bypass the immersive sequence can use a clearly labeled predefined experiment or equivalent accessible controls; essential navigation is independent of experiment state.
+
+**Feasibility question:** Can one small, coherent experience generate inspectable system events and support one useful scenario comparison without excessive rendering, state, instrumentation, storage, verification or maintenance complexity? Compare aggregate-only observations, a bounded local event record and separate simulation use, including the option to defer the Observatory. Assess supported devices, event volume, determinism, performance, accessibility and implementation effort. No technology, schema, replay engine, backend, additional page, data collection or release commitment approved by this record.

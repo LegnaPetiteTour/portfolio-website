@@ -39,7 +39,7 @@ Before first feature implementation: G2 and G3 approved, M4 complete, initial cl
 
 ## Governance pilot
 
-EGA-001 is a repository-scoped pilot, not a new laboratory-wide standard. See [AGENTS.md](AGENTS.md) for invocation and authority, [agent definition](.codex/agents/engineering_governance.toml), and [audit skill](.agents/skills/engineering-governance-audit/SKILL.md). Assess discovery, usefulness, independent findings and read-only operation on the owner's local Codex session before promoting across projects. Scheduled/triggered audit is a later optional automation: agree cadence and access, run read-only, send concise findings, no automatic writes. No schedule or CI/CD workflow is active by this record.
+EGA-001 is a repository-scoped pilot, not a new laboratory-wide standard. See [AGENTS.md](AGENTS.md) for invocation and authority, [agent definition](.codex/agents/engineering_governance.toml), and [audit skill](.agents/skills/engineering-governance-audit/SKILL.md). Assess discovery, usefulness, independent findings and read-only operation on the owner's local Codex session before promoting across projects. Weekly Miktos Engineering Health Review automation activated 2026-12-24: Fridays at 17:00 America/Toronto, first scheduled run 2026-12-25, read-only review of this repository via ChatGPT with concise findings in the existing conversation. No first run has been observed yet. Further scheduled or event-triggered audits require justified scope and authorization; no automatic repository writes. Application CI/CD remains pending G3.
 
 ## References
 

@@ -17,7 +17,8 @@ Present engineering work through a distinctive, accessible experience that leads
 **Activity 04 — Creative and visual direction (ED-04):** Accepted — [decisions](concept-and-experience.md#ed-04--creative-and-visual-direction); palette remains adjustable.  
 **Activity 05 — Interaction design (ED-05):** Accepted — [decisions](concept-and-experience.md#ed-05--interaction-design).  
 **Activity 06 — Functional requirements (ED-06):** Accepted 2026-12-24 — [FR-01–FR-22 and acceptance criteria v0.2](requirements.md).  
-**Activity 07 — Non-functional requirements (ED-07):** [Revised review draft v0.4](requirements.md#ed-07--non-functional-requirements-review-draft); independent re-review and owner acceptance pending. Implementation not authorized.
+**Activity 07 — Non-functional requirements (ED-07):** Accepted 2026-12-24 — [NFR-01–NFR-13 v0.4](requirements.md#ed-07--non-functional-requirements); targets subject to feasibility confirmation.  
+**Activity 08 — Requirements validation and G2 preparation (ED-08):** Authorized; G2 owner decision pending. Implementation not authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -26,7 +27,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Independently re-review PR #2 and obtain owner approval of non-functional requirements (ED-07); then validate requirements and prepare G2 (ED-08). See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
+**Next step:** Validate the accepted requirements, resolve or assign R-01–R-03, consolidate documentation and prepare G2 (ED-08). See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
 
 ## Development approach
 

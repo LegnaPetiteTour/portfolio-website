@@ -80,7 +80,7 @@ Verification should group related requirements into meaningful visitor journeys,
 | Essential + immersion + sample-based Lab | FR-01–16 and FR-18–21; both experiences work without visitor-generated collection; sample provenance is explicit. |
 | Essential + immersion + visitor-generated Lab | FR-01–22; completed and usable partial inputs persist as specified, sample fallback works, and FR-22 controls the data lifecycle. |
 
-These are scope configurations to validate where included, not commitments to maintain four independent implementations.
+These are scope configurations to validate where included, not commitments to maintain separate implementations.
 
 ## Deferred capabilities / exclusions
 

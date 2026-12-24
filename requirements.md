@@ -62,7 +62,7 @@ Inclusion M7; if M6 is unavailable, the sample path remains a viable Lab candida
 
 The above are accepted functional acceptance criteria, not claims that tests exist or have passed. Non-functional requirements v0.4 were accepted in ED-07; ED-08 proposes refinements and explicit assignments below. Resolve or explicitly defer relevant parameters at G2, and establish any required model, test environments and verification approach before G3.
 
-Open decisions are consolidated in [ED-08 explicit assignments](#scope-and-explicit-assignments-ed-0845), rather than duplicated here.
+Open decisions are consolidated in [ED-08 explicit assignments](#scope-and-explicit-assignments), rather than duplicated here.
 
 Verification should group related requirements into meaningful visitor journeys, state transitions, boundary checks, provenance and model comparison. No arbitrary test count or duplicate verification artifact. Verify each included configuration independently:
 
@@ -139,7 +139,7 @@ R-02 candidate boundary policy (pending owner disposition; no storage technology
 - Repeated incomplete interactions within a single experiment count against the same bound; dormancy is not a data reset. Renewal starts a new experiment; no accumulated experiment history.
 - Separate/duplicated tabs must not acquire another context's dataset by default. Refresh in an active context retains applicable records; a browser-restored closed context is proposed to start fresh rather than revive a previous experiment. Investigate actual browser behavior and document supported boundaries, including storage denial and unexpected failure. Do not promise isolation where evidence is unavailable. If visitor collection cannot meet its guarantees, omit collection and use the explicitly labeled sample path.
 
-### Scope and explicit assignments (ED-08.4–5)
+### Scope and explicit assignments
 
 Recommend G2 retain essential FR-01–08 and applicable NFRs as the independent product; immersion and Lab remain conditional (see configuration table above). No requirement to ship either optional feature if infeasible. No Graph, backend, tracking, advanced simulation, AI or framework decision at G2.
 

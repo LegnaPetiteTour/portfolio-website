@@ -1,10 +1,10 @@
 # Portfolio Website — Requirements
 
-**Version:** 0.4 (ED-06 v0.2 accepted; ED-07 revised draft for re-review)  
+**Version:** 0.4 (ED-06 v0.2 and ED-07 accepted)  
 **Owner:** Angel  
-**Activity:** ED-06 accepted; ED-07 — Non-functional requirements  
+**Activity:** ED-06 and ED-07 accepted; ED-08 — Requirements validation and G2 preparation  
 **Date:** 2026-12-24  
-**Status:** Angel accepted FR-01–FR-22 and revised acceptance criteria on 2026-12-24, following independent governance re-review of PR #1. ED-06 closed; ED-07 revised in response to PR #2 governance findings (F-01–F-05); independent re-review and owner acceptance pending. G2 and G3 remain pending. No production implementation, scaffolding, dependency selection or feasibility spike authorized.
+**Status:** Angel accepted FR-01–FR-22 and revised acceptance criteria on 2026-12-24, following independent governance re-review of PR #1. ED-06 closed; ED-07 accepted by Angel on 2026-12-24 following independent governance re-review of PR #2 at `0d14e38` (owner-provided report: F-01–F-05 resolved, zero blockers/material findings). ED-08 authorized. G2 and G3 remain pending. No production implementation, scaffolding, dependency selection or feasibility spike authorized.
 
 ## Scope and priority
 
@@ -86,9 +86,9 @@ These are scope configurations to validate where included, not commitments to ma
 
 Microsoft Graph integration, advanced distributed-system simulations, RStudio runtime/live streaming, dataset export, multilingual support, visitor accounts, centralized analytics/profiling, CMS and visitor AI assistant are not initial requirements. Reconsider only with evidenced need and gate-appropriate scope review. Professional infrastructure and independent Miktos research retain their own lifecycles.
 
-## ED-07 — Non-functional requirements (review draft)
+## ED-07 — Non-functional requirements
 
-**Disposition:** Revised 2026-12-24 following PR #2 review of revision `87ca154`; independent re-review and owner acceptance pending. FR-01–FR-22 v0.2 remain accepted without change. These quality requirements establish acceptance targets, not observed measurements or architecture. E = essential and applies to all published configurations where relevant; I = immersive if included; L = Lab if included. Conditional capability failure must not block a qualified essential release.
+**Disposition:** Accepted v0.4 on 2026-12-24 by Angel, following independent PR #2 re-review of `0d14e38` (owner-provided report). Performance targets remain subject to feasibility confirmation; same-session refresh retention and browsing-context isolation accepted for further validation. R-01 (performance verification timing), R-02 (capacity and session boundaries), R-03 (usability timing) carry into ED-08. FR-01–FR-22 v0.2 remain accepted without change. These quality requirements establish acceptance targets, not observed measurements or architecture. E = essential and applies to all published configurations where relevant; I = immersive if included; L = Lab if included. Conditional capability failure must not block a qualified essential release.
 
 | ID / scope | Quality requirement | Proposed acceptance / evidence |
 | --- | --- | --- |
@@ -115,4 +115,4 @@ Microsoft Graph integration, advanced distributed-system simulations, RStudio ru
 
 ## Next activity
 
-After ED-07 acceptance, perform ED-08 validation and G2 preparation. The README is the authoritative current project status.
+ED-08 validation and G2 preparation authorized; G2 owner decision pending. The README is the authoritative current project status.

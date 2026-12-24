@@ -1,12 +1,12 @@
 # Concept and Experience — Portfolio Website
 
 **Phase:** II — Experience and Requirements Design  
-**Status:** In progress — ED-01 through ED-05 accepted; ED-06 next  
+**Status:** In progress — ED-01 through ED-05 accepted; [requirements](requirements.md) maintained separately  
 **Owner:** Angel  
 **Baseline:** [Product Vision v1.0](product-vision.md) and [G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision)  
 **Method:** [Repository working instructions](AGENTS.md)
 
-This document records approved experience decisions and their rationale. Requirements and acceptance criteria will be defined separately when justified. G2, G3 and G4 remain pending. No implementation is authorized.
+This document records approved experience decisions and their rationale. Requirements and acceptance criteria are defined in [requirements.md](requirements.md). G2, G3 and G4 remain pending. No implementation is authorized.
 
 ## ED-01 — Experience concept and narrative
 
@@ -223,8 +223,8 @@ Prioritize one bounded local system-capacity investigation: compare the same inp
 
 No numerical threshold or model has been qualified. G2 requirements and G3 system design remain pending.
 
-## Remaining activities
+## Subsequent activities
 
-- ED-06 — Functional requirements.
+- ED-06 — Functional requirements accepted; see [requirements.md](requirements.md).
 - ED-07 — Non-functional requirements.
 - ED-08 — Requirements validation and G2 preparation.

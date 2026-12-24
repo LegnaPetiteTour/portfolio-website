@@ -1,10 +1,10 @@
 # Portfolio Website — Requirements
 
-**Version:** 0.2 (revised review draft; not an approved baseline)  
+**Version:** 0.2 (ED-06 functional requirements accepted)  
 **Owner:** Angel  
 **Activity:** ED-06 — Functional requirements  
 **Date:** 2026-12-24  
-**Status:** Owner endorsed FR-01–FR-22 on 2026-12-24; revised criteria address PR #1 governance findings and await independent re-review and owner acceptance. G2 and G3 remain pending. No production implementation, scaffolding, dependency selection or feasibility spike authorized.
+**Status:** Angel accepted FR-01–FR-22 and revised acceptance criteria on 2026-12-24, following independent governance re-review of PR #1. ED-06 closed; ED-07 next. G2 and G3 remain pending. No production implementation, scaffolding, dependency selection or feasibility spike authorized.
 
 ## Scope and priority
 
@@ -19,7 +19,7 @@ Sources: [Product Vision v1.0](product-vision.md), [G1 decision](research-and-an
 
 ### Essential professional portfolio (FR-01–FR-08)
 
-| ID | The product shall | Proposed acceptance criterion | Trace |
+| ID | The product shall | Accepted functional acceptance criterion | Trace |
 | --- | --- | --- | --- |
 | FR-01 | Present professional identity and software engineering direction on Home. | On initial entry, the visitor can identify the owner's name and engineering direction without activating the scene. | PV-01–03, IA-01, UJ-01 |
 | FR-02 | Provide direct navigation among published principal destinations, including Home. | From each principal destination and each immersion state, available navigation links reach the corresponding published destination without a prerequisite interaction. Work, Lab (if included), About, Contact retain the approved order. | IA-01, IA-06, UJ-02, ND-06 |
@@ -34,7 +34,7 @@ Sources: [Product Vision v1.0](product-vision.md), [G1 decision](research-and-an
 
 Inclusion M6; if deferred, FR-01–08 remain satisfied. Establish quantitative parameters at G2 or explicitly assign unresolved values to Phase III feasibility/design before G3.
 
-| ID | The product shall | Proposed acceptance criterion | Trace |
+| ID | The product shall | Accepted functional acceptance criterion | Trace |
 | --- | --- | --- | --- |
 | FR-09 | Initialize a dormant graphite cubic surface. | With no valid input on initial entry/restart, the surface remains calm with no autonomous ocean-like ripple motion. | ND-03, VD-02–04, IX-01 |
 | FR-10 | Accept deliberate identifiable activation. | Click/tap or equivalent deliberate control creates one accepted activation at an identifiable origin while enabled; hover, holding, navigation, camera movement and outside clicks do not create activation events; deliberate repeat clicks are valid. | IX-02 |
@@ -49,7 +49,7 @@ Inclusion M6; if deferred, FR-01–08 remain satisfied. Establish quantitative p
 
 Inclusion M7; if M6 is unavailable, the sample path remains a viable Lab candidate. No real distributed-system measurement is implied by a rendered connection or local simulation. FR-17 and FR-22 apply only when visitor-generated data collection is included; FR-18–21 apply to the Lab including its sample-only path.
 
-| ID | The product shall | Proposed acceptance criterion | Trace |
+| ID | The product shall | Accepted functional acceptance criterion | Trace |
 | --- | --- | --- | --- |
 | FR-17 | Capture only justified session-local experimental events when visitor-generated collection is included. | When collection is included and meaningful visitor input exists, the event sequence preserves accepted activation order and agreed relative timing/module identity and necessary signal or propagation events; disallowed inputs do not become accepted events. No per-frame capture or centralized visitor profiling; lifecycle constraints are defined in FR-22. No collection is required for immersion-only or sample-only release. | ND-08, IX-02, IX-07, IX-09, RA-05 F-30 |
 | FR-18 | Present observations, derived metrics, interpretation and related evidence for the selected experiment. | For the dataset selected by FR-19, Lab displays observations and derived totals traceable to its input and documented metric definitions (e.g., distinct affected modules versus repeated impacts if retained). A visitor can move from results to an explanation of meaning/limitations and to a related Work case with supporting evidence (IA-06); direct original-artifact links may supplement but not replace this contextual Work path. | IA-04, IA-06, UJ-03–04, IX-03, IX-07 |
@@ -60,7 +60,7 @@ Inclusion M7; if M6 is unavailable, the sample path remains a viable Lab candida
 
 ## Acceptance and unresolved decisions
 
-The above are proposed observable criteria, not claims that tests exist or have passed. Quantitative non-functional targets will be proposed in ED-07. Resolve or explicitly defer relevant parameters at G2, and establish any required model, test environments and verification approach before G3.
+The above are accepted functional acceptance criteria, not claims that tests exist or have passed. Quantitative non-functional targets will be proposed in ED-07. Resolve or explicitly defer relevant parameters at G2, and establish any required model, test environments and verification approach before G3.
 
 | Open decision | Related requirements | Resolution |
 | --- | --- | --- |
@@ -88,4 +88,4 @@ Microsoft Graph integration, advanced distributed-system simulations, RStudio ru
 
 ## Next activity
 
-After owner acceptance of ED-06, extend this document with ED-07 non-functional requirements and ED-08 validation and G2 preparation. The README is the authoritative current project status.
+Extend this document with ED-07 non-functional requirements and ED-08 validation and G2 preparation. The README is the authoritative current project status.

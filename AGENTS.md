@@ -30,3 +30,9 @@ No production implementation, application scaffolding or dependencies before G3 
 - Update README.md when phase, gate outcomes or next authorized tasks change. Record significant decisions with evidence and owner approval; do not add process overhead for its own sake.
 
 These rules also apply to AI-assisted work. If scope or authority is unclear, resolve that before proceeding.
+
+## Governance and delivery
+
+Use [roadmap.md](roadmap.md) for milestones, dependencies and delivery strategy; README remains the authority for current phase and gate status. The repository-scoped EGA-001 pilot consists of the `engineering_governance` custom Codex agent and the `engineering-governance-audit` skill. Consult the skill at significant session starts, before substantive integration, and at milestone/gate reviews. For independent reviews, explicitly delegate to the custom agent when available; use the same read-only procedure directly if delegation is unavailable. Do not recursively delegate.
+
+Governance reports readiness and evidence, never approves gates or modifies files, issues, settings, branches, builds or deployments. Use a separate read-only parent session and read-only external access where possible; agent instructions are not a permission boundary. If the evidence is inaccessible, identify the gap rather than infer compliance. Keep routine checks concise; do not require extra ceremony for trivial work. Scheduled checks and CI/CD remain subject to the roadmap; no production implementation before G3.

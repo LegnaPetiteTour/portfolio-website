@@ -15,7 +15,8 @@ Present engineering work through a distinctive, accessible experience that leads
 **Activity 02 — Information architecture (ED-02):** Accepted — primary navigation: Work, Lab, About, Contact ([decisions](concept-and-experience.md#ed-02--information-architecture)).  
 **Activity 03 — Visitor journeys (ED-03):** Accepted — [decisions](concept-and-experience.md#ed-03--visitor-journeys).  
 **Activity 04 — Creative and visual direction (ED-04):** Accepted — [decisions](concept-and-experience.md#ed-04--creative-and-visual-direction); palette remains adjustable.  
-**Activity 05 — Interaction design (ED-05):** Next authorized design activity. Implementation not yet authorized.
+**Activity 05 — Interaction design (ED-05):** Accepted — [decisions](concept-and-experience.md#ed-05--interaction-design).  
+**Activity 06 — Functional requirements (ED-06):** Next authorized design activity. Implementation not yet authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -24,11 +25,11 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Define and review interaction behaviour, state transitions, alternative paths and experiment continuity (ED-05); then develop prioritized requirements and acceptance criteria before G2.
+**Next step:** Develop prioritized functional requirements and acceptance criteria (ED-06), then non-functional requirements and G2 preparation. Use the [delivery roadmap](roadmap.md) and governance preflight; local agent discovery and independent review validation remain pending.
 
 ## Development approach
 
-Follow the repository's [working instructions and decision gates](AGENTS.md). Research and design precede implementation; evidence informs decisions throughout the lifecycle.
+Follow the repository's [working instructions and decision gates](AGENTS.md). Research and design precede implementation; evidence informs decisions throughout the lifecycle. See [delivery roadmap](roadmap.md) for milestones, estimates, GitHub Flow, CI/CD sequencing and the governance pilot.
 
 Earlier work in [Miktos Lab Notebook](https://github.com/LegnaPetiteTour/Miktos_Lab_Notebook) is historical research, not the application's codebase. In particular, [XP-002](https://github.com/LegnaPetiteTour/Miktos_Lab_Notebook/tree/f9b6b49ba6ecd668d6c4352a3611f8a82811627c/03-fun-lab/personal-website/experience-prototypes/XP-002-geometric-wave-landing) provides reference evidence for geometric rendering, interactions and performance. Prior concepts and implementation decisions will be reassessed; no production stack has been selected.
 

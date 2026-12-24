@@ -1,7 +1,7 @@
 # Concept and Experience — Portfolio Website
 
 **Phase:** II — Experience and Requirements Design  
-**Status:** In progress — ED-01 through ED-04 accepted; ED-05 underway  
+**Status:** In progress — ED-01 through ED-05 accepted; ED-06 next  
 **Owner:** Angel  
 **Baseline:** [Product Vision v1.0](product-vision.md) and [G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision)  
 **Method:** [Repository working instructions](AGENTS.md)
@@ -184,9 +184,47 @@ Use neutral sans-serif typography, monospaced technical text where useful, struc
 
 Professional credibility, narrative coherence and differentiation are intended outcomes, not validated results. Accessibility, rendering performance, implementation simplicity and maintainability require subsequent evaluation. No final assets, layouts, production technology or technical feasibility claims are approved by this activity.
 
+## ED-05 — Interaction design
+
+**Disposition:** Accepted in the owner's agreement to proceed; consolidated 2026-12-24. IX-01–IX-09 define behaviour, not a production architecture.
+
+### Behavioural state model
+
+| State | Behaviour and transition |
+| --- | --- |
+| Dormant | Graphite surface at rest; accepted activation enters Activated. |
+| Activated | Deliberate interactions produce finite localized depression/ripples, occasional sparks and sparse communication. Continued valid input reaches the transformation threshold; inactivity after residual effects dissipate returns to Dormant. |
+| Transforming | Additional valid inputs progressively illuminate the surface. Completion enters Transformed; inactivity before completion returns to Dormant and resets visual progression. |
+| Transformed | Predominantly white; surface activation disabled; three or four modules communicate sequentially as an ambient demonstration. Explicit restart returns to Dormant with a new experiment. |
+
+Direct navigation is independent of state. Click/tap or equivalent deliberate accessible activation identifies an origin; repeated deliberate clicks are valid, but hover, holding, camera movement, navigation and outside clicks do not create activation events. Overlapping finite ripples are supported with bounded displacement; no full fluid simulation. Sparks may be probabilistic, while completion is interaction-count-driven rather than random. Signals have source, destination and bounded lifetime; no unbounded recursive communication. Exact thresholds, timing, visual probabilities, propagation rules and effect limits require design and verification.
+
+Visual state and experiment lifecycle are separate. Inactivity resets incomplete visual progression but retains useful local experiment data. Leaving Home suspends unnecessary scene activity; returning in the same session restores completed transformation or a calm incomplete experience. Explicit restart replaces the current experiment; warn if useful data would be lost. No cross-session retention, experiment history or accounts by default.
+
+### Lab interaction and observability
+
+Capture only justified experimental input order, relative timing, module/location, bounded propagation/affected modules, signal events and state changes sufficient for the investigation. Distinguish recorded system events, derived measures and modeled outcomes. Avoid per-frame capture, profiling and central collection. The visitor-generated dataset closes at transformation completion; subsequent ambient communication is not experimental input. A useful partial dataset is labeled partial; otherwise provide a clearly identified sample.
+
+Prioritize one bounded local system-capacity investigation: compare the same input sequence under alternative processing capacity, document model assumptions and identify backlog/outcomes as simulated. Advanced idempotency, retries, routing, backpressure, exports and R-based analysis remain potential independent investigations rather than initial commitments. Exact input eligibility, model clock, aggregation, limits and verification remain open. Accessible activation or sample path must preserve essential navigation without requiring 3D or motion; do not duplicate the full visual implementation for alternatives.
+
+### Accepted decisions
+
+| ID | Decision |
+| --- | --- |
+| IX-01 | Four primary behavioural states. |
+| IX-02 | Deliberate, explicit and identifiable activation. |
+| IX-03 | Bounded propagation and overlapping interactions. |
+| IX-04 | Sparse sequential bounded communication. |
+| IX-05 | Interaction-driven transformation with controlled visual variation. |
+| IX-06 | Separate visual dormancy from local experiment retention and explicit restart. |
+| IX-07 | Meaningful experimental data; one priority system-capacity investigation; ambient activity excluded. |
+| IX-08 | Accessible alternatives and meaningful sample/partial input paths. |
+| IX-09 | Avoid unjustified implementation complexity, persistent visitor data, per-frame recording and full-scene replay. |
+
+No numerical threshold or model has been qualified. G2 requirements and G3 system design remain pending.
+
 ## Remaining activities
 
-- ED-05 — Interaction design.
 - ED-06 — Functional requirements.
 - ED-07 — Non-functional requirements.
 - ED-08 — Requirements validation and G2 preparation.

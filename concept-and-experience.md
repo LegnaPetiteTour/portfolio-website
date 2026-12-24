@@ -225,6 +225,4 @@ No numerical threshold or model has been qualified. G2 requirements and G3 syste
 
 ## Subsequent activities
 
-- ED-06 — Functional requirements accepted; see [requirements.md](requirements.md).
-- ED-07 — Non-functional requirements.
-- ED-08 — Requirements validation and G2 preparation.
+See [requirements.md](requirements.md) for ED-06–08 and [README.md](README.md) for authoritative acceptance and gate status.

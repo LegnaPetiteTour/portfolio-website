@@ -22,7 +22,7 @@ Present engineering work through a distinctive, accessible experience that leads
 **Activity 08 — Requirements validation and G2 preparation (ED-08):** Accepted 2026-12-24 — [validation and G2 decision](requirements.md#ed-08--requirements-validation-and-g2-preparation).  
 **Phase III activity SD-01:** Accepted 2026-12-25 — [system context and architectural drivers](technical-design.md#sd-01--system-context-and-architectural-drivers).  
 **Phase III activity SD-02:** Accepted 2026-12-25 as investigation direction — [architectural alternatives and technology evaluation](technical-design.md#sd-02--architectural-alternatives-and-technology-evaluation); F-01 feasibility risk retained.  
-**Next Phase III activity — SD-03:** Domain, behavioural and data modelling. No production implementation authorized.
+**Phase III activity SD-03:** [Domain, behavioural and data modelling — review draft](technical-design.md#sd-03--domain-behavioural-and-data-modelling); independent review and owner disposition pending. No production implementation authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -31,7 +31,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Begin SD-03 — domain, behavioural and data modelling; keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
+**Next step:** Review SD-03 domain, visual and recording lifecycles, provenance and candidate capacity model; owner acceptance before SD-04 responsibilities and interfaces. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
 
 ## Development approach
 

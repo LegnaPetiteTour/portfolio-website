@@ -1,10 +1,10 @@
 # Portfolio Website — Technical Design
 
-**Version:** 0.4 — SD-01–03 accepted  
+**Version:** 0.5 — SD-01–03 accepted; SD-04 review draft  
 **Owner:** Angel  
 **Phase:** III — System and software design  
 **Baseline:** [Requirements v1.0 / G2 decision](requirements.md#g2--experience-and-requirements-decision), [Product Vision v1.0](product-vision.md), [concept and experience](concept-and-experience.md), [roadmap](roadmap.md); main revision `47113b7`.  
-**Status:** SD-01 system context and architectural drivers accepted by Angel on 2026-12-25; SD-02 architectural investigation shortlist accepted by Angel on 2026-12-25; SD-03 domain, behavioural and data models accepted by Angel on 2026-12-25; SD-04 authorized. No final architecture, stack, feasibility spike or production implementation approved; G3 remains pending. README owns current project status.
+**Status:** SD-01 system context and architectural drivers accepted by Angel on 2026-12-25; SD-02 architectural investigation shortlist accepted by Angel on 2026-12-25; SD-03 domain, behavioural and data models accepted by Angel on 2026-12-25; SD-04 responsibilities, interfaces and lifecycle proposed for review. No final architecture, stack, feasibility spike or production implementation approved; G3 remains pending. README owns current project status.
 
 ## SD-01 — System context and architectural drivers
 
@@ -351,3 +351,125 @@ After-service peak backlog: 2 (c=1) versus 1 (c=2). Conservation: 5=4+1 and 5=5+
 Revision response to independent PR #6: M-01 addressed in Model 2/R4–R6; I-01 addressed in Model 1; I-02 addressed in Models 2–4 with remaining concrete choices assigned to SD-04/05. F-01 remains open. The owner-provided focused review of `2ea76d7` confirmed specification-level closure of M-01/I-01/I-02; Angel accepted DM-01–05 on 2026-12-25. F-01 is not resolved by this acceptance.
 
 SD-04 defines responsibilities/interfaces, ownership of state, admission/cap closure ordering, clock and lifecycle details, with no technology commitment. SD-05 asks only decision-relevant bounded feasibility questions with separate owner authorization, including F-01 and rendering/clock/resource constraints. SD-06/07 covers failure/privacy/accessibility and risk-based verification; group state transitions, invalid inputs, data lifecycle and model reference cases rather than one test per row. No code, dependencies, builds, new agents, automation, stack choice or G3 approval. Independent review and owner acceptance of SD-03 complete; SD-04 is authorized, not yet accepted.
+
+
+## SD-04 — Responsibilities, interfaces and lifecycle
+
+**Disposition:** Review draft, 2026-12-25; accepted SD-03 v0.4 at `9b0816b`, G2 requirements v1.0 unchanged. Author-side preflight: repository instructions, pinned FND-002, roadmap, independent owner-provided PR #6 report and accepted models inspected; remote main verified, Phase III/M3 authorized, G1/G2 approved, G3/G4 pending. No local worktree inspection, independent SD-04 review, runtime evidence, feasibility spike or implementation.
+
+**Question:** What owns each authoritative decision and state, what information must cross responsibility boundaries, and how do interruption, recovery and disposal work without speculative architecture?
+
+### Responsibility allocation and dependency direction
+
+Retain the four capability groups from SD-01. The following map refines their internal logical responsibilities, not a count of packages, classes, services, event handlers, or deployment units. A responsibility can be a simple function or a coherent part of the same module. Final physical structure depends on evidence and G3.
+
+| Responsibility | Owns / produces | Must not own or require | Trace |
+| --- | --- | --- | --- |
+| Professional content and navigation | Published identity, case/evidence links, About, Contact, directly addressable destinations and essential accessible page controls | Immersion progress, records, simulation or optional asset success as prerequisite to navigation | FR-01–08, NFR-01/03/11/12 |
+| Immersive behaviour | Validity of deliberate enabled activation and logical origin, one accepted activation per action, authoritative four-state visual progression/count, inactivity/reset and finite effect decisions | Experimental eligibility, capacity, storage or Lab results; graphics object identity as domain authority | FR-09–16, DM-01/02 |
+| Presentation and input adaptation (within applicable page/immersion) | Convert supported controls to candidate actions and present authoritative state; scene resources, camera, animation scheduling, accessibility equivalents and motion controls | A second progression count, independent definition of accepted events, or experiment recording from frames/mesh effects | FR-08/10–16, NFR-01–06 |
+| Current experiment lifecycle (only if collection included) | Admission, order, relative clock, valid current record, capacity, closure/classification, warning/replacement and reconciliation of experimental data | Authority to accept/reject visual actions, rendering resources, prior experiment history, Lab-derived results as recorded data | FR-17/19/22, DM-03/04, NFR-05/07/08 |
+| Lab investigation (if included) | Select a truthful usable current dataset or sample; derive observations and compute one reproducible capacity comparison; explain input, assumptions, results and contextual Work evidence | Mutating/reopening current record, forcing Home traversal, requiring renderer or collection for sample path, contacting external processing services | FR-18–21, DM-04/05, NFR-08/10 |
+ 
+```mermaid
+flowchart TD
+    C["Essential pages & navigation"] -->|"optional entry, never prerequisite"| I["Immersive presentation / input"]
+    I -->|"candidate action"| B["Immersive behaviour"]
+    B -->|"state + finite effects"| I
+    B -->|"accepted activation / completion, if collection included"| E["Current experiment lifecycle"]
+    C -->|"optional direct entry"| L["Lab investigation"]
+    E -->|"validated current read-only view"| L
+    S["Predefined sample"] -->|"if no usable current input"| L
+    L -->|"contextual Work evidence"| C
+```
+
+Arrows describe information and visitor paths, not imports or a required transport. Essential navigation owns no mandatory optional dependency. Presentation consumes behavioural decisions, not the reverse; behaviour may use a logical origin proposed by the input adapter, validated against current geometry/control semantics. Recording observes accepted actions without governing visual admission. Lab consumes a bounded view, never a write interface. Local coordination of the included responsibilities may be direct calls in an appropriate order; no general event bus, service locator, plugin framework, middleware chain or cross-page messaging infrastructure is justified. Prefer direct cohesive calls or local state transition functions; a general shared state store would need concrete evidence of necessity. Keep static professional content editing isolated from runtime logic (NFR-11), without prescribing a CMS or a content class hierarchy.
+
+### Logical contracts and authoritative state
+
+Contract names below are descriptive operations, not exported APIs or method signatures. Use the accepted SD-03 vocabulary; no duplicate validation rules or serialized copies as independent authorities.
+
+| Boundary / operation | Inputs and outputs | Required semantics |
+| --- | --- | --- |
+| Candidate input → behaviour | Deliberate action, logical origin, enabled/current presentation context; accepted action or rejection, next visual state and bounded effect decisions | Apply expired inactivity reset first if due; reject invalid/origin-outside/disabled/hidden input, hover/hold/navigation/ambient. An accepted action advances count exactly once and is the same logical occurrence supplied for optional capture. Identical deliberate repeated actions are distinct; duplicate delivery of one action is not a new activation. No caller-side reimplementation of thresholds. |
+| Behaviour → presentation | Authoritative state/count-derived illumination and finite effect decisions, activity/motion status | Render/equivalent accessible representation from the decision; no animation callback can advance count. Renderer failure cannot discard current record, or prevent independent navigation. Stop unnecessary activity and release owned resources at exit; reconcile visual state independently even with no collection. |
+| Behaviour → experiment (conditional) | Accepted activation with logical origin and acceptance-time observation (not later write/animation time), ordered/expressed relative to the recording clock; explicit visual completion boundary | Same occurrence, not a second accepted-input filter. Admission at record boundary (R1/R2), not graphics frame. Rejected, capped or failed capture cannot undo accepted visual progression. Recording outcome and applicable warning visible through existing controls; no further append after closure. |
+| Current experiment → Lab | Validated read-only current view, ordered events and truthful status/limitations, or no usable current input | Read current authoritative data before presenting or computing; no mutation, persistent history, stale replacement or silent substitution of usable input. Invalidation on record changes; recompute or mark prior results unavailable. |
+| Selected dataset → capacity comparison (inside Lab) | One validated input, initial backlog, explicit tick duration/horizon, capacity and model version; derived arrivals, processed/backlog and peak | Pure deterministic calculation independent of display timing; same fixed input/initial conditions/units/horizon under all capacity choices. No graphics-derived arrivals, external network, hidden draining or extra simulation. Return meaningful invalid-input limitation rather than a plausible wrong result. |
+| Renewal coordination | Deliberate restart, current record usefulness/limitations and confirmation if applicable; success or explicit unavailable/failure | Cancel changes neither model nor record. Confirm resets visual state, invalidates obsolete views/results and replaces prior record if included; do not claim replacement complete if old record can reappear. No recording warning/management obligation for immersion-only release. |
+
+**Authoritative ownership:** immersive behaviour owns progression and completion meaning; presentation owns transient graphics/resources, not business state; the experiment lifecycle owns its data, sequence and record status; Lab owns derived results (discardable). Session continuity may retain a minimal visual completion/renewal state even in an immersion-only configuration (FR-16); do not derive it from a record's Completed or Capped status. Where a saved representation is necessary, restored page-local state is not an independent source of truth. No choice of persistence or identifier technology in this activity.
+
+### Interaction and completion ordering
+
+```mermaid
+sequenceDiagram
+    participant V as Input/presentation
+    participant B as Behaviour
+    participant R as Recording (optional)
+    V->>B: Candidate deliberate action
+    B->>B: Reconcile eligibility, reset if due
+    alt Accepted action
+        B->>B: Advance once; decide effects / completion
+        opt Visitor recording included
+            B->>R: Same accepted occurrence + completion boundary
+            R->>R: Admit complete required record or close/disclose
+            R-->>B: Recording disposition (does not veto visual action)
+        end
+        B-->>V: Visual state and effect decisions
+    else Rejected action
+        B-->>V: No activation advance or capture
+    end
+```
+
+Sequence is logical ordering, not a synchronous I/O prescription: do not block visible response on storage, Lab calculation or unnecessary work (NFR-03/04). A finishing activation cannot close as Completed before the required record is admitted. Capture reports truthful outcome independently; a failure must not cause the occurrence to be accepted twice. If asynchronous completion is required, the recording lifecycle owns the bounded in-flight disposition and reconciles before reporting Completed; no indefinite wait or partial required record masquerading as complete. If a page exits before required data settles, the same integrity/cap/failure rules apply.
+
+**Initial capture proposal:** retain only the minimum accepted-activation observation (ordered relative time and logical origin) because it answers the agreed capacity question and supports count/distinct-origin observations. The visual signal and propagation remain meaningful effects, but no separate signal record is needed for this comparison. No required delayed signal append for this initial proposed collection scope; if a later approved analysis demonstrates necessity, specify its bounded causal association, capacity admission and completion contract before adding the field. Do not silently omit a required observation. Additional signal counts/affected-cube metrics are not promised from unrecorded data. FR-11/12 behaviour remains mandatory when immersion included.
+
+### Relative time and comparison eligibility (DM-04/05)
+
+Candidate recording clock: integer elapsed milliseconds from the first recorded accepted activation (first timestamp zero); continuous elapsed experiment time including idle intervals, hidden time and in-site navigation, until closure/replacement. No absolute date or personal/time-zone data in experiment observations; order breaks equal-time ties. A refreshed/restored context must reproduce the same logical time basis without inventing timestamps, reversing time or compressing unknown gaps; quantization and time-source feasibility (including closure/restore, clock adjustment and precision) remain F-01/SD-05 work. An invalid/unverifiable timing event follows R5, not fabricated data. Visual inactivity/effect clock is separate. Do not persist a cross-session identity or track the visitor for timing.
+
+A usable current dataset for FR-19/20 contains at least one valid accepted activation, valid logical origins, ordered nonnegative integer relative times and a trustworthy classification; a usable capped/failure-closed prefix is eligible on identical terms. An observed zero backlog is not an invalid dataset. The sample uses the same input semantics and explicit sample provenance. Empty input is a useful model boundary case, not a usable visitor dataset.
+
+**Proposed horizon policy:** use observation through the last recorded activation, including all elapsed idle bins from the common origin. Let t-max be the largest valid recorded timestamp in ms; choose a positive integer tick width Δ-ms and H = floor(t-max / Δ-ms) + 1, so every accepted event is included, even exactly on a bin boundary. Do not include unobserved idle time after the last activation or implicitly drain the queue. At least one tick is present for a single activation at zero. Capacity units are jobs/tick; disclose Δ (and equivalent rate only if clearly labeled) and H. A visitor varies only c, not the time basis. For a zero-arrival mathematical test choose a positive explicit H independently.
+
+To bound work without rejecting otherwise usable long-gap observations, propose a deterministic common tick width: prefer a configured base Δ0-ms; if needed choose an integer multiple of Δ0-ms sufficient to keep H within a configured positive H-max. For nonempty input the smallest such multiple is max(1, ceil((t-max + 1)/(H-max × Δ0-ms))), using exact integer arithmetic or an equivalent overflow-safe comparison. Always recompute H and verify all selected observations fit, with no silent truncation. This is a proposed trade-off: coarse bins lose temporal resolution, so explain the selected width and that comparisons across different datasets/tick widths are not directly equivalent; each scenario uses the identical width, horizon and arrival mapping. The reference scenario in SD-03 remains an explicitly fixed four-tick illustrative model including its final idle tick; it is not a visitor-derived horizon. Exact base width, maximum tick count, safe timestamp domain and capacity choices require evidence before G3. SD-05 must show the supported recording domain always maps into a bounded valid comparison with meaningful time resolution; if not, revise the admission/clock/horizon design or conditional scope with owner approval rather than offer unusable FR-20 inputs as normal. No unsupported silent timestamp cap or removal of accepted data.
+
+### Lifecycle, reconciliation and failure boundaries
+
+| Lifecycle trigger | Visual behaviour / presentation | Recording and Lab responsibilities (if included) |
+| --- | --- | --- |
+| Direct entry / new context | Essential content ready independently; fresh visual Dormant state on Home. Optional resources initialized only when needed; sample Lab needs no 3D. | Start independent current experiment if capable. Direct Lab entry without usable input selects sample. No prior-context restoration. |
+| Home active / inactivity | Process accepted actions; finite effects settle; incomplete inactivity resets under Model 1. Pause/stop/hide continuing nonessential motion per NFR-02 without advancing count. | Preserve open usable records and correct timestamps; ambient frames never captured. A valid deliberate action is recorded only within open capacity, using its acceptance-time observation. |
+| Temporarily hidden / reduced motion / rendering failure | Suspend unnecessary rendering while hidden; no hidden activation. On visible return reconcile inactivity and current state first. Reduced motion or unavailable renderer uses agreed accessible equivalent activation where enabled and independent navigation; no fabricated activations. | Keep valid data; no renderer dependency. Clock semantics preserve elapsed gap. Failure of supported retention is qualification failure. |
+| Leave Home / direct same-context return / refresh | Stop owned scheduling/effects, detach owned input bindings and release unnecessary graphics resources; return completed or calm incomplete. Candidate refresh follows same rule; remember completed state independently of experiment collection. | Preserve applicable current record across navigation/refresh; Lab reads/reconciles current input and shows correct provenance. No per-page copied authority. On any restored page, validate before use. |
+| Transformed | Disable further surface activation; bounded sequential ambient communication while enabled/visible; navigation always available. | Complete only if required data intact and admitted; cap/failure stays terminal. No ambient capture. |
+| Explicit renewal | Warn only if replacing useful experiment data; cancel unchanged; confirm resets Dormant and disposes obsolete effects. | Replace current record, invalidate derived views, start empty if available. If replacement/persistence cannot be verified, report unavailability and prevent old data from being presented as the new record; supported retention/renewal failure is qualification failure. |
+| Context closure / new context / unexpected denial | No expectation of a teardown callback occurring; new context must not inherit prior visual attempt by default. | Enforce intended NFR-08 isolation without relying solely on a close callback. On denied entry offer labeled sample; on irreversible integrity loss close and disclose per R5. Essential access unaffected; no unsupported claim of isolation. |
+
+F-01 ownership: the included lifecycle coordination must reconcile the current active-context visual completion/renewal state and, independently, the current record validity/status before a restored Home accepts input or a restored Lab displays data. A prior document/cached view cannot reactivate a closed recording or resurrect replaced data. Validate freshness again before committing capture or displaying an asynchronous result if the context changed; obsolete pending work must not overwrite newer authority. Do not use persistent visitor identity, history, remote coordination or a generic synchronization protocol. Exact reconciliation mechanism, browser storage semantics, opener/duplicate/history/refresh/closed restore, shared-origin paths, loss handling and isolation remain unverified. SD-05/06 determines whether supported FR-16/22 and NFR-07/08 can be satisfied; if not, conditional release scope or owner-approved design reconsideration, not a weakened requirement.
+
+### Contract cases and proportional verification assignments
+
+These are examples for later verification design, not a test-file list or executed evidence. Reuse the accepted SD-03 reference scenarios and group related contracts; no test for each diagram arrow.
+
+| Case group | Expected evidence / owner |
+| --- | --- |
+| Input and state | Valid/rejected/repeated deliberate actions, exact inactivity deadline, hidden vs leave, intermediate count and finishing action; one canonical acceptance, finite effects and no time-driven advance. Behaviour/presentation; SD-07 browser and logic verification. |
+| Recording integrity | Exact-fit finishing vs nonfinishing, first record too large, capped visual continuation and renewal, temporary intact interruption vs missing required event; no silent eviction or completion after loss. Delayed required signal case only if such data is included. Experiment contract; SD-07 uses grouped boundary examples. |
+| Time/model | Equal times, a bin boundary including last event, single input, zero arrival reference, long inactive gap, selected horizon and deterministic common bin width; identical arrivals for each c, conservation and capacity monotonicity. Lab contract; SD-05 feasibility of time/bounds; SD-07 independent reference and boundary checks. |
+| Release independence and recovery | Essential only; essential + immersion without collection; sample Lab without immersion; combined optional capabilities with/without recording. Restored pages, refresh, duplicated/opener or new contexts, denial/renewal/stale results, graphics failure, reduced motion and direct evidence/navigation. Include only supported configured combinations; verify F-01 before committing collection and FR-16 independently. |
+| Change/resource isolation | Add/update qualified case without unrelated behaviour changes; repeated Home leave/return/renewal and incomplete recording cycles respect agreed resource/record bounds; no duplicate state ownership or unnecessary architecture. SD-05 establishes feasibility budgets and SD-07 evidence plan. |
+
+### Proposed SD-04 decisions
+
+| ID | Proposed disposition (owner review required) |
+| --- | --- |
+| RI-01 | Adopt cohesive logical ownership and one authoritative state per responsibility; preserve independence of essential pages, immersion, collection and sample Lab. No physical module count or technology chosen. |
+| RI-02 | Adopt direct local contracts for canonical accepted input, visual state/effects, conditional capture, truthful read-only dataset selection and deterministic calculation. No generic event infrastructure; preserve visible response independent of capture. |
+| RI-03 | Propose minimum initial activation-only capture, relative continuous integer-ms timing and conditional closure/failure ordering. Required signal/propagation fields only if an approved analysis justifies them; F-01 clock feasibility open. |
+| RI-04 | Propose deterministic common horizon/bin width from complete selected visitor input, bounded comparison and explicit resolution trade-off; exact clock/bounds/capacities subject to SD-05 evidence before G3. No silent loss or comparison exclusion of otherwise supported usable input. |
+| RI-05 | Adopt lifecycle/reconciliation ownership, disposal and renewal contracts, stale-state prevention and capability-specific recovery; retain F-01, including independent FR-16. Verification cases assigned to SD-05/06/07 without claiming execution. |
+
+SD-05 follows independent review and explicit owner acceptance. Identify bounded decision-relevant feasibility work (stack/static delivery, rendering/performance, accessibility, session/clock/isolation and costs as appropriate); seek explicit spike authorization with question/scope/budget/evidence/disposition before running any spike. No implementation, scaffolding, dependencies, storage choice, final stack, CI configuration, new agent or G3 approval.

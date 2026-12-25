@@ -23,7 +23,7 @@ Present engineering work through a distinctive, accessible experience that leads
 **Phase III activity SD-01:** Accepted 2026-12-25 — [system context and architectural drivers](technical-design.md#sd-01--system-context-and-architectural-drivers).  
 **Phase III activity SD-02:** Accepted 2026-12-25 as investigation direction — [architectural alternatives and technology evaluation](technical-design.md#sd-02--architectural-alternatives-and-technology-evaluation); F-01 feasibility risk retained.  
 **Phase III activity SD-03:** Accepted 2026-12-25 — [domain, behavioural and data modelling v0.4](technical-design.md#sd-03--domain-behavioural-and-data-modelling); F-01 remains open.  
-**Phase III activity SD-04:** Responsibilities, interfaces and lifecycle — next authorized design activity. No production implementation authorized.
+**Phase III activity SD-04:** [Responsibilities, interfaces and lifecycle — review draft v0.5](technical-design.md#sd-04--responsibilities-interfaces-and-lifecycle); independent review and owner disposition pending. No production implementation authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -32,7 +32,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Develop SD-04 responsibilities, interfaces and lifecycle, including dataset eligibility/horizon alignment and F-01 reconciliation responsibilities. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
+**Next step:** Review SD-04 logical ownership, contracts, recording/time/horizon proposals and lifecycle; owner acceptance before SD-05 bounded feasibility planning. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
 
 ## Development approach
 

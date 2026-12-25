@@ -8,26 +8,28 @@ Present engineering work through a distinctive, accessible experience that leads
 
 ## Current phase
 
-**Phase II — Experience and requirements design**  
-**Initiated:** 2026-12-23  
+**Phase III — System and software design**  
+**Initiated:** 2026-12-24  
 **Phase I:** Complete — [Product Vision v1.0](product-vision.md) and [Research and Analysis / G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision).  
+**Phase II — Experience and requirements design:** Complete — [requirements v1.0 / G2 decision](requirements.md#g2--experience-and-requirements-decision).  
 **Activity 01 — Experience concept and narrative (ED-01):** Accepted — [Concept and Experience](concept-and-experience.md).  
 **Activity 02 — Information architecture (ED-02):** Accepted — primary navigation: Work, Lab, About, Contact ([decisions](concept-and-experience.md#ed-02--information-architecture)).  
 **Activity 03 — Visitor journeys (ED-03):** Accepted — [decisions](concept-and-experience.md#ed-03--visitor-journeys).  
 **Activity 04 — Creative and visual direction (ED-04):** Accepted — [decisions](concept-and-experience.md#ed-04--creative-and-visual-direction); palette remains adjustable.  
 **Activity 05 — Interaction design (ED-05):** Accepted — [decisions](concept-and-experience.md#ed-05--interaction-design).  
 **Activity 06 — Functional requirements (ED-06):** Accepted 2026-12-24 — [FR-01–FR-22 and acceptance criteria v0.2](requirements.md).  
-**Activity 07 — Non-functional requirements (ED-07):** Accepted 2026-12-24 — [NFR-01–NFR-13 v0.4](requirements.md#ed-07--non-functional-requirements); targets subject to feasibility confirmation.  
-**Activity 08 — Requirements validation and G2 preparation (ED-08):** [Review draft v0.5](requirements.md#ed-08--requirements-validation-and-g2-preparation); independent milestone review and G2 owner decision pending. Implementation not authorized.
+**Activity 07 — Non-functional requirements (ED-07):** Accepted 2026-12-24 — [NFR-01–NFR-13](requirements.md#ed-07--non-functional-requirements); targets subject to feasibility confirmation.  
+**Activity 08 — Requirements validation and G2 preparation (ED-08):** Accepted 2026-12-24 — [validation and G2 decision](requirements.md#ed-08--requirements-validation-and-g2-preparation).  
+**Next Phase III activity — SD-01:** System context and architectural drivers; no production implementation authorized.
 
 | Decision gate | Status |
 | --- | --- |
 | G1 — Purpose, research, concept and scope | Approved — 2026-12-23 ([decision](research-and-analysis.md#g1--discovery-and-concept-decision)) |
-| G2 — Experience, requirements and acceptance criteria | Pending |
+| G2 — Experience, requirements and acceptance criteria | Approved — 2026-12-24 ([decision](requirements.md#g2--experience-and-requirements-decision)) |
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Review ED-08 proposed refinements and Phase III assignments; conduct independent milestone review and obtain owner G2 disposition. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
+**Next step:** Begin SD-01 — system context and architectural drivers. Evaluate the Phase III activity sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
 
 ## Development approach
 

@@ -1,10 +1,10 @@
 # Portfolio Website — Technical Design
 
-**Version:** 0.4 — SD-01/02 accepted; SD-03 revised review draft  
+**Version:** 0.4 — SD-01–03 accepted  
 **Owner:** Angel  
 **Phase:** III — System and software design  
 **Baseline:** [Requirements v1.0 / G2 decision](requirements.md#g2--experience-and-requirements-decision), [Product Vision v1.0](product-vision.md), [concept and experience](concept-and-experience.md), [roadmap](roadmap.md); main revision `47113b7`.  
-**Status:** SD-01 system context and architectural drivers accepted by Angel on 2026-12-25; SD-02 architectural investigation shortlist accepted by Angel on 2026-12-25; SD-03 revised domain, behavioural and data models under focused re-review; owner acceptance pending. No final architecture, stack, feasibility spike or production implementation approved; G3 remains pending. README owns current project status.
+**Status:** SD-01 system context and architectural drivers accepted by Angel on 2026-12-25; SD-02 architectural investigation shortlist accepted by Angel on 2026-12-25; SD-03 domain, behavioural and data models accepted by Angel on 2026-12-25; SD-04 authorized. No final architecture, stack, feasibility spike or production implementation approved; G3 remains pending. README owns current project status.
 
 ## SD-01 — System context and architectural drivers
 
@@ -189,7 +189,7 @@ All documentation consulted as capability/constraint evidence on 2026-12-25; ver
 
 ## SD-03 — Domain, behavioural and data modelling
 
-**Disposition:** Revised review draft, 2026-12-25; accepted SD-02 at `2c6c8e5`, G2 requirements v1.0. Author-side preflight confirms remote main at that revision, G1/G2 approved, M3 and SD-03 authorized. Owner-provided independent PR #6 review of `2f3211a` found M-01 (recording failure lifecycle), I-01 (visual boundaries), I-02 (capacity/time boundaries), and verified all mathematical reference calculations; F-01 remains open. This revision addresses those findings; focused independent re-review and owner acceptance remain pending. No local worktree observation, runtime measurements, feasibility spike or implementation. Models describe meaning and observable behavior; not classes, packages, browser API choices or deployment design.
+**Disposition:** Accepted v0.4 by Angel on 2026-12-25, following the independent focused re-review of `2ea76d7` (owner-provided report); accepted SD-02 at `2c6c8e5`, G2 requirements v1.0. Author-side preflight confirms remote main at that revision, G1/G2 approved, M3 and SD-03 authorized. Owner-provided independent PR #6 review of `2f3211a` found M-01 (recording failure lifecycle), I-01 (visual boundaries), I-02 (capacity/time boundaries), and verified all mathematical reference calculations; F-01 remains open. The focused re-review confirmed all three findings resolved at specification level, no material findings or blockers, with F-01 open and dataset eligibility/horizon alignment assigned to SD-04. Owner accepted DM-01–05 and authorized SD-04. No local worktree observation, runtime measurements, feasibility spike or implementation. Models describe meaning and observable behavior; not classes, packages, browser API choices or deployment design.
 
 **Question:** Which minimum concepts, state transitions, data definitions and reference calculations are needed to preserve the accepted experience and a truthful bounded investigation?
 
@@ -338,9 +338,9 @@ Invariants: nonnegative integers, processed[k] <= c and available[k]; total arri
 
 After-service peak backlog: 2 (c=1) versus 1 (c=2). Conservation: 5=4+1 and 5=5+0. At c=0 no jobs processed and remaining backlog equals total arrivals; empty arrivals leave zero backlog; exact bin boundary included in next tick, equal timestamps maintain input order. Compare same data without forcing a difference when capacity is sufficient. These are proposed reference expectations, not executed tests or verified implementation. SD-04 specifies clock/unit conversion, horizon inclusion and eligibility policy, cap/completion ordering and recovery responsibilities. Carry exact-fit nonfinishing input, first event too large, required delayed signal at finish if included, zero arrivals, long idle gaps, equal timestamps and event at HΔ into SD-04 contract cases; SD-05 investigates only unresolved decision-relevant feasibility questions under separate authorization, and SD-07 groups these cases into verification evidence. Confirm actual clock, capacity limits and horizon before G3; NFR-10 qualification runs after G3.
 
-### Proposed SD-03 decisions and assignments
+### Accepted SD-03 decisions and assignments
 
-| ID | Proposed disposition (owner review required) |
+| ID | Accepted disposition |
 | --- | --- |
 | DM-01 | Adopt the domain vocabulary and logical relationships without prescribing classes/services; independent professional content and sample-only Lab preserved. |
 | DM-02 | Retain four visual states, separate presentation availability and finite effects; accepted inputs alone advance count. Carry threshold/timing/effect bounds into SD-04/05. |
@@ -348,6 +348,6 @@ After-service peak backlog: 2 (c=1) versus 1 (c=2). Conservation: 5=4+1 and 5=5+
 | DM-04 | Prefer minimal accepted-activation data with optional justified events; provenance, truthful sample/current selection, eligibility and relative-clock semantics to confirm before G3. |
 | DM-05 | Evaluate the bounded deterministic queue with the proposed tick convention, conservation invariants and independent reference scenario; no real distributed system claim. Final parameters and verified implementation remain pending. |
 
-Revision response to independent PR #6: M-01 addressed in Model 2/R4–R6; I-01 addressed in Model 1; I-02 addressed in Models 2–4 with remaining concrete choices assigned to SD-04/05. F-01 remains open. These are proposed corrections, not independently verified closure or owner decisions.
+Revision response to independent PR #6: M-01 addressed in Model 2/R4–R6; I-01 addressed in Model 1; I-02 addressed in Models 2–4 with remaining concrete choices assigned to SD-04/05. F-01 remains open. The owner-provided focused review of `2ea76d7` confirmed specification-level closure of M-01/I-01/I-02; Angel accepted DM-01–05 on 2026-12-25. F-01 is not resolved by this acceptance.
 
-SD-04 defines responsibilities/interfaces, ownership of state, admission/cap closure ordering, clock and lifecycle details, with no technology commitment. SD-05 asks only decision-relevant bounded feasibility questions with separate owner authorization, including F-01 and rendering/clock/resource constraints. SD-06/07 covers failure/privacy/accessibility and risk-based verification; group state transitions, invalid inputs, data lifecycle and model reference cases rather than one test per row. No code, dependencies, builds, new agents, automation, stack choice or G3 approval. Independent review and owner acceptance required before SD-04.
+SD-04 defines responsibilities/interfaces, ownership of state, admission/cap closure ordering, clock and lifecycle details, with no technology commitment. SD-05 asks only decision-relevant bounded feasibility questions with separate owner authorization, including F-01 and rendering/clock/resource constraints. SD-06/07 covers failure/privacy/accessibility and risk-based verification; group state transitions, invalid inputs, data lifecycle and model reference cases rather than one test per row. No code, dependencies, builds, new agents, automation, stack choice or G3 approval. Independent review and owner acceptance of SD-03 complete; SD-04 is authorized, not yet accepted.

@@ -1,12 +1,12 @@
 # Concept and Experience — Portfolio Website
 
 **Phase:** II — Experience and Requirements Design  
-**Status:** In progress — ED-01 through ED-05 accepted; [requirements](requirements.md) maintained separately  
+**Status:** Complete — ED-01 through ED-05 accepted; [requirements](requirements.md) maintained separately  
 **Owner:** Angel  
 **Baseline:** [Product Vision v1.0](product-vision.md) and [G1 decision](research-and-analysis.md#g1--discovery-and-concept-decision)  
 **Method:** [Repository working instructions](AGENTS.md)
 
-This document records approved experience decisions and their rationale. Requirements and acceptance criteria are defined in [requirements.md](requirements.md). G2, G3 and G4 remain pending. No implementation is authorized.
+This document records approved experience decisions and their rationale. Requirements and acceptance criteria are defined in [requirements.md](requirements.md). G2 accepted; see README for current gate status. No implementation is authorized.
 
 ## ED-01 — Experience concept and narrative
 
@@ -203,7 +203,7 @@ Visual state and experiment lifecycle are separate. Inactivity resets incomplete
 
 ### Lab interaction and observability
 
-Capture only justified experimental input order, relative timing, module/location, bounded propagation/affected modules, signal events and state changes sufficient for the investigation. Distinguish recorded system events, derived measures and modeled outcomes. Avoid per-frame capture, profiling and central collection. The visitor-generated dataset closes at transformation completion; subsequent ambient communication is not experimental input. A useful partial dataset is labeled partial; otherwise provide a clearly identified sample.
+Capture only justified experimental input order, relative timing, module/location, bounded propagation/affected modules, signal events and state changes sufficient for the investigation. Distinguish recorded system events, derived measures and modeled outcomes. Avoid per-frame visitor experiment recording, profiling and central collection. Dataset closure and capped/partial status follow FR-17/19/22 in requirements.md; ambient communication is not experimental input. A useful partial dataset is labeled partial; otherwise provide a clearly identified sample.
 
 Prioritize one bounded local system-capacity investigation: compare the same input sequence under alternative processing capacity, document model assumptions and identify backlog/outcomes as simulated. Advanced idempotency, retries, routing, backpressure, exports and R-based analysis remain potential independent investigations rather than initial commitments. Exact input eligibility, model clock, aggregation, limits and verification remain open. Accessible activation or sample path must preserve essential navigation without requiring 3D or motion; do not duplicate the full visual implementation for alternatives.
 
@@ -221,7 +221,7 @@ Prioritize one bounded local system-capacity investigation: compare the same inp
 | IX-08 | Accessible alternatives and meaningful sample/partial input paths. |
 | IX-09 | Avoid unjustified implementation complexity, persistent visitor data, per-frame recording and full-scene replay. |
 
-No numerical threshold or model has been qualified. G2 requirements and G3 system design remain pending.
+No numerical threshold or model has been qualified. G2 requirements are accepted; G3 system design remains pending.
 
 ## Subsequent activities
 

@@ -20,7 +20,8 @@ Present engineering work through a distinctive, accessible experience that leads
 **Activity 06 — Functional requirements (ED-06):** Accepted 2026-12-24 — [FR-01–FR-22 and acceptance criteria v0.2](requirements.md).  
 **Activity 07 — Non-functional requirements (ED-07):** Accepted 2026-12-24 — [NFR-01–NFR-13](requirements.md#ed-07--non-functional-requirements); targets subject to feasibility confirmation.  
 **Activity 08 — Requirements validation and G2 preparation (ED-08):** Accepted 2026-12-24 — [validation and G2 decision](requirements.md#ed-08--requirements-validation-and-g2-preparation).  
-**Next Phase III activity — SD-01:** System context and architectural drivers; no production implementation authorized.
+**Phase III activity SD-01:** Accepted 2026-12-25 — [system context and architectural drivers](technical-design.md#sd-01--system-context-and-architectural-drivers).  
+**Next Phase III activity — SD-02:** Architectural alternatives and technology evaluation; no production implementation authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -29,7 +30,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Begin SD-01 — system context and architectural drivers. Evaluate the Phase III activity sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
+**Next step:** Begin SD-02 — architectural alternatives and technology evaluation against AD-01–07. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
 
 ## Development approach
 

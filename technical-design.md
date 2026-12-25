@@ -1,10 +1,10 @@
 # Portfolio Website — Technical Design
 
-**Version:** 0.2 — SD-01 and SD-02 accepted  
+**Version:** 0.4 — SD-01–03 accepted  
 **Owner:** Angel  
 **Phase:** III — System and software design  
 **Baseline:** [Requirements v1.0 / G2 decision](requirements.md#g2--experience-and-requirements-decision), [Product Vision v1.0](product-vision.md), [concept and experience](concept-and-experience.md), [roadmap](roadmap.md); main revision `47113b7`.  
-**Status:** SD-01 system context and architectural drivers accepted by Angel on 2026-12-25; SD-02 architectural investigation shortlist accepted by Angel on 2026-12-25; SD-03 authorized. No final architecture, stack, feasibility spike or production implementation approved; G3 remains pending. README owns current project status.
+**Status:** SD-01 system context and architectural drivers accepted by Angel on 2026-12-25; SD-02 architectural investigation shortlist accepted by Angel on 2026-12-25; SD-03 domain, behavioural and data models accepted by Angel on 2026-12-25; SD-04 authorized. No final architecture, stack, feasibility spike or production implementation approved; G3 remains pending. README owns current project status.
 
 ## SD-01 — System context and architectural drivers
 
@@ -185,3 +185,169 @@ Origin isolation and document restoration remain unverified. URL path separation
 - [T13 — Astro view transitions and routing](https://docs.astro.build/en/guides/view-transitions/); [T14 — MDN same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy); [T15 — web.dev back/forward cache](https://web.dev/articles/bfcache).
 
 All documentation consulted as capability/constraint evidence on 2026-12-25; versions, runtime compatibility, actual costs, licenses, deployment and measurements to verify before commitments. No test, benchmark, prototype or operational service was executed. Owner accepts AT-01–06 as investigation decisions, not final architecture or technology commitments; I-01–03 incorporated and F-01 remains open. SD-03 — domain, behavioural and data modelling — authorized. G3 remains pending.
+
+
+## SD-03 — Domain, behavioural and data modelling
+
+**Disposition:** Accepted v0.4 by Angel on 2026-12-25, following the independent focused re-review of `2ea76d7` (owner-provided report); accepted SD-02 at `2c6c8e5`, G2 requirements v1.0. Author-side preflight confirms remote main at that revision, G1/G2 approved, M3 and SD-03 authorized. Owner-provided independent PR #6 review of `2f3211a` found M-01 (recording failure lifecycle), I-01 (visual boundaries), I-02 (capacity/time boundaries), and verified all mathematical reference calculations; F-01 remains open. The focused re-review confirmed all three findings resolved at specification level, no material findings or blockers, with F-01 open and dataset eligibility/horizon alignment assigned to SD-04. Owner accepted DM-01–05 and authorized SD-04. No local worktree observation, runtime measurements, feasibility spike or implementation. Models describe meaning and observable behavior; not classes, packages, browser API choices or deployment design.
+
+**Question:** Which minimum concepts, state transitions, data definitions and reference calculations are needed to preserve the accepted experience and a truthful bounded investigation?
+
+### Domain vocabulary and relationships
+
+| Concept | Meaning and invariant | Trace |
+| --- | --- | --- |
+| Published professional content | Identity/profile, case summary and qualified original evidence, contact destinations. Remains independently navigable; original artifacts stay external. | FR-01–08 |
+| Immersive session | Current visual progression (four primary states), accepted count for the current visual attempt, enabled/paused presentation and finite transient effects; not equivalent to experiment state. | FR-09–16 |
+| Module | Identifiable logical cube/location in the selected geometry; an origin can also be selected through accessible equivalent controls. Logical identity independent of graphics object identity. | FR-10–12 |
+| Accepted activation | One deliberate enabled input at one identified origin. Repeated deliberate activations count separately; hover, hold, invalid/outside input, navigation, camera and ambient activity do not count. | FR-10/13/17 |
+| Ripple / transmission | Finite effects from an activation; transmission has source, destination, lifetime and mode (visitor-related or ambient). No actual electrical/network measurement. | FR-11/12/15 |
+| Current experiment | Optional bounded recording within intended active browsing context; only one current record, no prior experiment history. Open, completed, capped or closed due to integrity failure; an open useful record can be shown as partial without closing it. | FR-17/19/22 |
+| Selected dataset | Current usable experiment snapshot (completed, partial, capped partial or failure-closed partial) or independently predefined labeled sample. Snapshot is a logical view of the current record, not a permanent copy/history. | FR-18/19/21 |
+| Capacity scenario | Identical selected arrivals, initial conditions, model rules and horizon; vary one capacity parameter. Results are simulated; derived observations are not modeled processing outcomes. | FR-20/21, NFR-10 |
+
+```mermaid
+flowchart LR
+    A["Accepted activation"] -->|"identifies one"| M["Logical module"]
+    A -->|"updates visual attempt"| V["Immersive state"]
+    A -->|"localized ripple; qualifying signal"| E["Ripple / signal"]
+    A -->|"record only if collection open"| X["Current experiment"]
+    X -->|"usable current snapshot"| D["Selected dataset"]
+    S["Predefined sample"] -->|"only if no usable current data"| D
+    D -->|"observations and derivations"| O["Lab interpretation"]
+    D -->|"same arrivals for each capacity"| Q["Bounded capacity scenario"]
+    Q -->|"simulated outcomes"| O
+    O -->|"contextual evidence link"| W["Qualified Work case"]
+```
+
+This conceptual domain relationship diagram is not an implementation class diagram. No duplicate scene geometry, generic event bus, persistent identity, full replay or mandatory data pipeline is implied. Immersion can operate without recording or Lab; sample Lab can operate without immersion.
+
+### Model 1 — Visual progression and finite effects (FR-09–16)
+
+Retain ED-05's four states; visibility/presentation lifecycle is independent (Home active vs hidden/exited/paused). The table is normative for the proposed model; threshold values, inactivity conditions, displacement/effect budgets and control details remain to be confirmed before G3. Let n be the accepted activation count in this visual attempt, T-start and T-finish integer thresholds with 1 < T-start and T-finish >= T-start + 2 (proposed minimum: at least one additional intermediate activation after onset and before completion). Choose actual count levels and perceptible illumination steps in SD-04/05; owner review. Count increments exactly once per valid activation, not per affected cube, signal, frame or recorded event.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Dormant
+    Dormant --> Activated: first accepted activation
+    Activated --> Activated: valid input below threshold
+    Activated --> Transforming: count reaches T-start
+    Transforming --> Transforming: valid input below T-finish
+    Transforming --> Transformed: count reaches T-finish
+    Activated --> Dormant: inactivity / effects dissipate
+    Transforming --> Dormant: inactivity / effects dissipate
+    Activated --> Dormant: leave Home or confirmed renewal
+    Transforming --> Dormant: leave Home or confirmed renewal
+    Transformed --> Dormant: confirmed renewal / new session
+```
+
+| Situation | Visual next state / effect | Data effect if collection included |
+| --- | --- | --- |
+| Initial entry/new session | Dormant, n = 0 | New empty eligible context; no restoration of prior session. |
+| Valid activation in Dormant/Activated/Transforming on enabled Home | Increment n once; local bounded propagation; state by thresholds. Sparse signal eligibility separate from n. | Record qualifying activation only while recording open (capacity rule below). |
+| Invalid input, time alone, signal response or ambient activity | No accepted count increment; existing finite effects can settle. | No new accepted activation or ambient recording. |
+| Inactivity before completion after residual effects settle | Dormant; n = 0, reset incomplete illumination. At the agreed effective inactivity deadline (including settling rule), process an expired reset before an otherwise accepted simultaneous input; that input begins a fresh visual attempt. | Preserve current record; partial if viewed in Lab. |
+| n reaches T-finish | Transformed; disable surface activation; white surface; visible primary actions; sequential ambient communication among 3–4 modules. | Close as Completed only after all required recording data are captured under R2; Capped or failure-closed remains closed. |
+| Page hidden | Suspend unnecessary activity; no accepted activation while presentation unavailable. Hiding alone is not leaving Home: preserve the attempt if the agreed inactivity condition has not expired; otherwise reset incomplete state before accepting input on return. No time-driven transformation. | Preserve applicable record. |
+| Leave Home / same-session return | Suspend unnecessary scene activity; incomplete returns calm with n = 0, completed returns transformed. Essential navigation never gated. | Preserve current record; no navigation events counted. |
+| Explicit renewal | Warn before replacement of useful records, if applicable; cancel leaves both models unchanged. Confirm resets visual state/n to Dormant. | Replace current experiment only after warning/confirmation where required. |
+| Graphics unavailable/failure or reduced motion | Essential accessible navigation and equivalent deliberate activation controls, where enabled; presentation may be simplified, not a second independent state machine. Recover applicable visual state or meet agreed fallback/FR-16; qualification failure when required supported behavior cannot be met. | Preserve records independently of renderer; no fabricated events or discarded useful records. |
+
+Finite effects are not extra visual states. Each accepted activation produces localized displacement and finite concentric propagation (or equivalent accessible representation under the agreed fallback), with overlap clamped/bounded by agreed model parameters. Under agreed qualifying controlled activation conditions, at least one spark must originate at a selected cube and at least one finite transmission must identify source and destination; receiving response occurs as appropriate (FR-12). Every trail and signal terminates within agreed lifetime. At most one transmission active at a time across visitor/ambient modes; additional communication is sequential; no recursive unbounded chains or accumulation of pending signals. On exit/interruption/restart, cancel or settle transient effects in a bounded way consistent with state; completion does not append ambient events. Exact visual routing, timing, camera/light and effect formulas are design/feasibility assignments, not numerical commitments.
+
+### Model 2 — Recording lifecycle and Lab input selection (FR-17–19/21/22, NFR-07/08)
+
+A recording exists only with included visitor-generated collection. Unavailable-at-entry collection is a capability availability condition, not a fictitious empty experiment. An open record may be empty or useful; "partial" is a presentation classification of usable open data when inspected, not a mandatory closed state. A capped or failure-closed record is terminal for that experiment and cannot later become completed or resume appending. Failure-closed is a logical disposition, not a commitment to an implementation enum. Normal completion requires the recording include the finishing accepted activation and all required in-scope event data with verified integrity.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Open: supported collection / new context
+    Open --> Open: accepted events within bound
+    Open --> Completed: normal recorded completion
+    Open --> Capped: capacity reached first
+    Open --> Open: temporary interruption / integrity preserved
+    Open --> FailureClosed: irrecoverable required input loss or unverified integrity
+    Open --> Open: dormancy / navigation / useful partial view
+    Completed --> Open: confirmed renewal
+    Capped --> Open: confirmed renewal
+    FailureClosed --> Open: confirmed renewal / collection available
+    Open --> Open: confirmed renewal replaces record
+```
+
+No further collection or ambient appends in Completed/Capped/FailureClosed; renewal creates a replacement record rather than reopening a closed record. Separate context starts independently, subject to F-01.
+
+| Rule | Proposed semantics |
+| --- | --- |
+| R1 — accepted activation | If recording open, accept the complete required logical event record only if it fits remaining bound; preserve order. Do not partially append a record, evict older records or silently lose input. |
+| R2 — capacity vs completion | If the finishing activation and every required event fit exactly at the bound and complete recording, close Completed; exact fit on a nonfinishing activation closes Capped immediately. If even the first complete required record cannot fit, close Capped with no usable input and offer labeled sample under FR-19. If required data cannot fit, preserve previously admitted complete records and close Capped, visibly indicating the limit. Visual activations may continue independently outside the recorded sequence. Any delayed required event causally associated with finishing activation must be accounted for before declaring Completed: unresolved required data cannot silently disappear; exhaustion follows cap handling and irrecoverable missing data follows R5. SD-04 must specify bounded completion ordering/admission, including whether any delayed signal data is required at all; SD-05 validates feasibility. Exact cap units remain open. |
+| R3 — usable partial | Dormancy/interruption/leave Home preserve open record; Lab can inspect a read-only logical snapshot of current usable data. Continuing Home may add events to the same record; returning Lab must derive results from current data, not an obsolete snapshot. No experiment history. |
+| R4 — explicit renewal | Confirmation when useful data would be replaced; cancel preserves everything. Confirm removes old current data/results and resets visual progression; starts an empty record if collection is available, otherwise explains unavailable collection and offers sample where Lab included. Prior results must not reappear through restored documents. |
+| R5 — failure | If denied/unavailable at entry, explain and offer labeled sample where Lab included. A transient interruption may retain Open status and permit continuation only after verifying that all required events and their order/timing remain intact (no missing accepted input). No assumed recovery or fabricated event. If required data is irrecoverably lost or integrity cannot be established, close permanently as FailureClosed and preserve only the verifiably trustworthy contiguous prefix, disclosing the interruption and missing/unverified data. A usable trustworthy prefix is eligible as explicitly failure-closed partial; otherwise explain failure and offer labeled sample. Subsequent recovery of recording capability does not reopen or complete this experiment; visual interaction/navigation may continue independently. Only explicit renewal under R4 starts a new record if available. A failure discovered in a previously closed record invalidates its claimed classification as necessary; it cannot be presented as completed if required data integrity is lost, nor reopened. FR-22/NFR-07 violation in supported collection is a qualification failure, not an approved bypass. |
+| R6 — session isolation | Same active context navigation/refresh preserves valid current data, new/duplicate/opener/closed-restored context starts fresh by default; no cross-session identity/history. Validate actual origin/tab/browser behavior before G3 (F-01). |
+
+Input selection (FR-19) is deterministic: if collection included and current usable data exists, select that data and its truthful classification (completed, partial, capped partial or failure-closed partial); otherwise use labeled predefined sample with applicable limitation disclosed. Candidate eligibility: at least one accepted activation with valid logical origin, ordered and valid relative timestamp in a supported bounded observation window, consistent record/classification and required fields; an outcome of zero backlog is legitimate, not reason to substitute a sample. Minimum useful volume/window and timing limits require owner/technical confirmation before G3. Idle time gaps with intact event order are distinct from missing required events; an undisclosed missing-event gap is never admissible, and failure-closed data must be a validated contiguous prefix. Do not silently omit unusable events from a selected dataset; if insufficient, explain sample provenance. No visitor data collected for sample-only Lab.
+
+**F-01 stale-state invariant:** only the current context's valid current experiment and visual progression may be presented after page restoration. A restored prior view must reconcile with current lifecycle before displaying data or accepting input; no stale experiment after renewal, no reopened capped or failure-closed record, no ambient event capture, and no foreign data from another context/origin. Conceptual record validity/reconciliation, not a proposal for persistent tracking identifiers or a specific storage mechanism. SD-04 defines ownership/interfaces and SD-05/06 checks actual browser origin/tab/refresh/history/denial behavior; if not supportable, follow approved conditional scope/fallback and owner decision. Preserve FR-16 even if recording omitted.
+
+### Model 3 — Minimal data and provenance (FR-17–22, NFR-05/08/10)
+
+Logical field definitions, not a schema, serialization format or storage choice. A single accepted-activation definition is shared by visual progression and optional recording; no per-frame instrumentation or full replay.
+
+| Data group | Minimum candidate information | Meaning / justification |
+| --- | --- | --- |
+| Accepted activation record | Sequence position; elapsed time relative to recording origin (unit to confirm; candidate ms); logical module origin | Record order and relative timing for counts, arrival bins and distinct origins. No device, person, geography, absolute wall-clock timestamps or persistent identifiers. |
+| Optional meaningful propagation/signal event | Kind, relative time/order, source/target or affected count when needed, association with accepted activation | Include only if a retained observation or specified analysis needs it (FR-17); not every cube/frame. Exclude ambient activity; no inferred signal labelled observed. Exact set pending SD-04/G3. |
+| Current record metadata | Recording status, capacity/capped flag, validity/eligibility, timing origin/context semantics (not a cross-session identifier), model/definition version where meaningful | Distinguish completion/cap/failure, bound size, maintain interpretation; no history. |
+| Sample | Immutable illustrative input and origin label | Predefined, not a previous visitor dataset or measured network. Same validation/model rules. |
+| Model scenario | Dataset input snapshot, fixed initial conditions, tick duration/horizon, capacity and model version | One capacity changes; all other conditions identical. No visitor profiling or remote processing. |
+| Result view | Recorded observations; derived counts/arrival aggregates; simulated processed/backlog; assumptions, limitations, classification, related evidence | Explicit provenance by labels/units (not colour alone). Discard stale result on record change/renewal; calculate again or mark unavailable, not stale. |
+
+Candidate relative experiment clock independent of renderer refresh; order is authoritative for equal timestamps, time should not move backward across accepted entries. Decide continuous elapsed session time vs explicitly justified alternative in SD-04/05, including gaps, refresh, hidden return and bounded duration. Do not invent timestamps across unsupported restoration. Model time buckets are separate from animation time and actual network time.
+
+| Presented quantity | Provenance / candidate definition |
+| --- | --- |
+| Accepted activation count | Derived count of recorded accepted activations (not current visual n; capped/partial may differ). |
+| Distinct selected origins | Derived unique logical module origins; not count of all affected cubes. If affected-module totals retained, label distinct vs repeated separately and establish definition. |
+| Elapsed timing / observed input | Recorded relative timestamps and input identities; source is interactive system, not physical network data. |
+| Arrivals per model tick | Derived from selected activation records by deterministic binning; one accepted activation = one modeled job (candidate mapping, not a real signal packet). |
+| Processed jobs, backlog and peak backlog | Simulated via explicit capacity model below. No claim to measure network performance. |
+
+### Model 4 — Candidate bounded capacity comparison (FR-20/21, NFR-10)
+
+Use the simplest deterministic discrete-time queue that answers the research question: how different processing capacities change modeled backlog under identical input. Not network simulation, retry/idempotency engine, routing, concurrency model, actual latency or distributed infrastructure.
+
+Candidate assumptions: fixed positive tick duration Δ (seconds), accepted arrival count a[k] in half-open bin [kΔ, (k+1)Δ), integer capacity c >= 0 jobs/tick, initial backlog q[-1] = 0, arrivals available for service in same tick, FIFO interpretation if needed (no per-job identity required for aggregate counts), fixed positive integer horizon H (number of ticks), k=0..H-1 common to both scenarios. Use a shared observation origin and identical duration/horizon for comparison, including idle bins; exact Δ, permitted capacities, H/window and time/record limits to be confirmed before G3. Convert recorded relative timestamps and Δ into consistent exact units under a documented deterministic rule (SD-04); use the half-open interval rule, so an event at HΔ is outside the horizon. Extend the common horizon within agreed bounds to include all selected arrivals, or declare the comparison unavailable for that dataset with a clear explanation; preserve any otherwise usable current observations rather than silently substitute a sample. If no usable current input exists under FR-19, use the labeled sample. No silently truncating selected data. No unbounded iteration through long inactive gaps: define bounded admissibility/representation or justified sparse calculation with equivalent semantics. Report remaining backlog at common horizon; no implicit draining to zero.
+
+For each tick:
+
+- available[k] = q[k-1] + a[k]
+- processed[k] = min(available[k], c)
+- q[k] = available[k] - processed[k]
+
+Invariants: nonnegative integers, processed[k] <= c and available[k]; total arrivals + initial backlog = total processed + ending backlog. For identical arrivals and initial conditions, increasing capacity cannot increase backlog at any corresponding tick (additional verification property). Peak backlog is maximum **after service** over the shared horizon, not pre-service demand. Same input, model version, clock/bin rule, initial conditions and parameters produce identical outputs independent of display FPS. No randomness required for comparison; any randomness in visual spark eligibility is not a source of model arrivals beyond accepted activation data.
+
+**Independent hand-derived reference (illustrative sample, not visitor observations or measured performance):** four 1-second bins with arrivals 3, 0, 2, 0; initial backlog zero. Compare c=1 and c=2 jobs/tick.
+
+| Tick | Arrivals | Processed c=1 | Ending backlog c=1 | Processed c=2 | Ending backlog c=2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 3 | 1 | 2 | 2 | 1 |
+| 1 | 0 | 1 | 1 | 1 | 0 |
+| 2 | 2 | 1 | 2 | 2 | 0 |
+| 3 | 0 | 1 | 1 | 0 | 0 |
+| Total / final | 5 | 4 | 1 | 5 | 0 |
+
+After-service peak backlog: 2 (c=1) versus 1 (c=2). Conservation: 5=4+1 and 5=5+0. At c=0 no jobs processed and remaining backlog equals total arrivals; empty arrivals leave zero backlog; exact bin boundary included in next tick, equal timestamps maintain input order. Compare same data without forcing a difference when capacity is sufficient. These are proposed reference expectations, not executed tests or verified implementation. SD-04 specifies clock/unit conversion, horizon inclusion and eligibility policy, cap/completion ordering and recovery responsibilities. Carry exact-fit nonfinishing input, first event too large, required delayed signal at finish if included, zero arrivals, long idle gaps, equal timestamps and event at HΔ into SD-04 contract cases; SD-05 investigates only unresolved decision-relevant feasibility questions under separate authorization, and SD-07 groups these cases into verification evidence. Confirm actual clock, capacity limits and horizon before G3; NFR-10 qualification runs after G3.
+
+### Accepted SD-03 decisions and assignments
+
+| ID | Accepted disposition |
+| --- | --- |
+| DM-01 | Adopt the domain vocabulary and logical relationships without prescribing classes/services; independent professional content and sample-only Lab preserved. |
+| DM-02 | Retain four visual states, separate presentation availability and finite effects; accepted inputs alone advance count. Carry threshold/timing/effect bounds into SD-04/05. |
+| DM-03 | Separate recording from visual completion; treat open usable data as partial without closing, cap and irrecoverable/unverified integrity failure as terminal, distinguish final input/cap ordering and current-record reconciliation. Failure-closed usable prefix is explicitly incomplete; no resumption after loss, only renewal. Carry F-01 as unresolved. |
+| DM-04 | Prefer minimal accepted-activation data with optional justified events; provenance, truthful sample/current selection, eligibility and relative-clock semantics to confirm before G3. |
+| DM-05 | Evaluate the bounded deterministic queue with the proposed tick convention, conservation invariants and independent reference scenario; no real distributed system claim. Final parameters and verified implementation remain pending. |
+
+Revision response to independent PR #6: M-01 addressed in Model 2/R4–R6; I-01 addressed in Model 1; I-02 addressed in Models 2–4 with remaining concrete choices assigned to SD-04/05. F-01 remains open. The owner-provided focused review of `2ea76d7` confirmed specification-level closure of M-01/I-01/I-02; Angel accepted DM-01–05 on 2026-12-25. F-01 is not resolved by this acceptance.
+
+SD-04 defines responsibilities/interfaces, ownership of state, admission/cap closure ordering, clock and lifecycle details, with no technology commitment. SD-05 asks only decision-relevant bounded feasibility questions with separate owner authorization, including F-01 and rendering/clock/resource constraints. SD-06/07 covers failure/privacy/accessibility and risk-based verification; group state transitions, invalid inputs, data lifecycle and model reference cases rather than one test per row. No code, dependencies, builds, new agents, automation, stack choice or G3 approval. Independent review and owner acceptance of SD-03 complete; SD-04 is authorized, not yet accepted.

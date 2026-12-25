@@ -23,7 +23,8 @@ Present engineering work through a distinctive, accessible experience that leads
 **Phase III activity SD-01:** Accepted 2026-12-25 — [system context and architectural drivers](technical-design.md#sd-01--system-context-and-architectural-drivers).  
 **Phase III activity SD-02:** Accepted 2026-12-25 as investigation direction — [architectural alternatives and technology evaluation](technical-design.md#sd-02--architectural-alternatives-and-technology-evaluation); F-01 feasibility risk retained.  
 **Phase III activity SD-03:** Accepted 2026-12-25 — [domain, behavioural and data modelling v0.4](technical-design.md#sd-03--domain-behavioural-and-data-modelling); F-01 remains open.  
-**Phase III activity SD-04:** [Responsibilities, interfaces and lifecycle — review draft v0.5](technical-design.md#sd-04--responsibilities-interfaces-and-lifecycle); independent review and owner disposition pending. No production implementation authorized.
+**Phase III activity SD-04:** Accepted 2026-12-25 — [responsibilities, interfaces and lifecycle v0.5](technical-design.md#sd-04--responsibilities-interfaces-and-lifecycle); F-01 remains open.  
+**Phase III activity SD-05:** Bounded feasibility planning and investigation — next authorized planning activity. No executable spike or production implementation authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -32,7 +33,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Review SD-04 logical ownership, contracts, recording/time/horizon proposals and lifecycle; owner acceptance before SD-05 bounded feasibility planning. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
+**Next step:** Develop SD-05 decision-relevant feasibility plan; obtain separate explicit owner authorization for each executable spike before running it. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
 
 ## Development approach
 

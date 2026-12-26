@@ -24,7 +24,7 @@ Present engineering work through a distinctive, accessible experience that leads
 **Phase III activity SD-02:** Accepted 2026-12-25 as investigation direction — [architectural alternatives and technology evaluation](technical-design.md#sd-02--architectural-alternatives-and-technology-evaluation); F-01 feasibility risk retained.  
 **Phase III activity SD-03:** Accepted 2026-12-25 — [domain, behavioural and data modelling v0.4](technical-design.md#sd-03--domain-behavioural-and-data-modelling); F-01 remains open.  
 **Phase III activity SD-04:** Accepted 2026-12-25 — [responsibilities, interfaces and lifecycle v0.5](technical-design.md#sd-04--responsibilities-interfaces-and-lifecycle); F-01 remains open.  
-**Phase III activity SD-05:** [Bounded feasibility plan v0.6 accepted in principle](technical-design.md#sd-05--bounded-feasibility-planning-and-investigation) — 2026-12-25; SD-05 remains open, evidence and dispositions pending. No executable spike or production implementation authorized.
+**Phase III activity SD-05:** [Bounded feasibility plan v0.6 accepted in principle](technical-design.md#sd-05--bounded-feasibility-planning-and-investigation) — 2026-12-25; SD-05 remains open, evidence and dispositions pending. FS-01 alone is authorized within its [bounded execution envelope](technical-design.md#fs-01-execution-authorization); no production implementation authorized.
 
 | Decision gate | Status |
 | --- | --- |
@@ -33,7 +33,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Prepare separate FS-01 execution authorization (scope, minimum decision-changing evidence, environment, permitted temporary tooling and 2 h ceiling); obtain explicit owner approval before executing. Follow the accepted sequence FS-01 → DR-01 → FS-02 → FS-03 → conditional FS-04, with separate authorization for each executable spike. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
+**Next step:** Synchronize the clean local checkout by fast-forward only, then execute the separately authorized FS-01 fixture in an isolated temporary workspace (2 h maximum); preserve evidence and return for disposition before advancing. Follow the accepted sequence FS-01 → DR-01 → FS-02 → FS-03 → conditional FS-04, with separate authorization for each executable spike. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
 
 ## Development approach
 

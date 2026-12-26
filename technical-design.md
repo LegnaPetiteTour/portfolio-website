@@ -4,7 +4,7 @@
 **Owner:** Angel  
 **Phase:** III — System and software design  
 **Baseline:** [Requirements v1.0 / G2 decision](requirements.md#g2--experience-and-requirements-decision), [Product Vision v1.0](product-vision.md), [concept and experience](concept-and-experience.md), [roadmap](roadmap.md); main revision `47113b7`.  
-**Status:** SD-01 system context and architectural drivers accepted by Angel on 2026-12-25; SD-02 architectural investigation shortlist accepted by Angel on 2026-12-25; SD-03 domain, behavioural and data models accepted by Angel on 2026-12-25; SD-04 responsibilities, interfaces and lifecycle accepted by Angel on 2026-12-25; SD-05 bounded feasibility plan accepted in principle by Angel on 2026-12-25; investigation remains open pending evidence and dispositions. FS-01 alone is separately authorized within the bounded envelope below; no final architecture, stack or production implementation approved; G3 remains pending. README owns current project status.
+**Status:** SD-01 system context and architectural drivers accepted by Angel on 2026-12-25; SD-02 architectural investigation shortlist accepted by Angel on 2026-12-25; SD-03 domain, behavioural and data models accepted by Angel on 2026-12-25; SD-04 responsibilities, interfaces and lifecycle accepted by Angel on 2026-12-25; SD-05 bounded feasibility plan accepted in principle by Angel on 2026-12-25; investigation remains open pending evidence and dispositions. FS-01 completed and owner-accepted on 2026-12-26 as supported with bounded limitations; DR-01 preparation authorized, but documentary findings are not yet recorded. No final architecture, stack or production implementation approved; G3 remains pending. README owns current project status.
 
 ## SD-01 — System context and architectural drivers
 
@@ -548,17 +548,17 @@ Use previously shortlisted GitHub Pages and Cloudflare Pages static hosting, exi
 
 ### Evidence disposition and next authorized action
 
-No executable FS or documentary DR result asserted. Record each ID's authorization/date, exact environment, boundary and time box in this section as agreed; link observed report/results once, then disposition supported, supported with explicitly bounded limits, inconclusive, or not feasible. None of these labels constitutes G3 or release approval; unresolved mandatory condition must be resolved or returned to owner before G3, optional deferral preserves approved independence. No artificial requirement to run every candidate or extend a spike simply because it did not pass.
+FS-01 owner-reported execution evidence has been received and accepted with bounded limitations; no DR-01 findings or other executable FS results are asserted. Record each ID's authorization/date, exact environment, boundary and time box in this section as agreed; link observed report/results once, then disposition supported, supported with explicitly bounded limits, inconclusive, or not feasible. None of these labels constitutes G3 or release approval; unresolved mandatory condition must be resolved or returned to owner before G3, optional deferral preserves approved independence. No artificial requirement to run every candidate or extend a spike simply because it did not pass.
 
 | ID | Status | Next decision |
 | --- | --- | --- |
-| FS-01 | Execution authorized by Angel, 2026-12-25; evidence pending | Synchronize local checkout (fast-forward only), execute the bounded fixture, preserve evidence and return for disposition. |
+| FS-01 | **Owner accepted 2026-12-26 — supported with bounded limitations**; local evidence archive hash owner-verified | Retain prebuilt multipage delivery and Astro static as leading investigation candidate, not selected production stack. Preserve complete reproducibility evidence; carry unverified browser/device, asset-scale and lifecycle coverage forward. |
 | FS-02 | Proposed, not authorized; F-01 open | Owner separately authorizes browser/context fixtures; host-origin assumptions from DR-01. |
 | FS-03 | Proposed, not authorized | Owner separately approves representative scene, device/profile availability and temporary renderer installation if needed. |
 | FS-04 | Conditional execution, not authorized | Obtain documentary/hand-analysis evidence disposition after FS-02; separately authorize execution only if consequential uncertainty remains. |
-| DR-01 | Proposed documentary work | Confirm owner cost assumptions/ceiling; no operational commitments. |
+| DR-01 | **Preparation authorized 2026-12-26; documentary execution/findings pending** | Prepare the bounded GitHub Pages versus Cloudflare Pages research checklist, origin/URL and cost assumption matrix under the accepted 1 h research ceiling; no deployment, purchases or account changes. Seek separate execution authorization before conducting the research. |
 
-**Next authorized action:** execute FS-01 alone under the authorization below, after local synchronization and environment confirmation. The accepted plan and ceilings are not blanket authorization for subsequent investigations. Re-estimate M3 using observed effort at milestone review; no automatic extension. Keep SD-05 open through actual evidence/dispositions; SD-06 follows only after acceptance of the appropriate feasibility outcome. No final stack, application scaffold, production dependency, CI, additional agent/automation or gate approval.
+**Next authorized action:** prepare DR-01's bounded documentary investigation and request owner approval of its execution scope before undertaking the research. FS-01 is accepted with limitations, not repeated. The accepted plan and ceilings are not blanket authorization for subsequent investigations. Re-estimate M3 using observed effort at milestone review; no automatic extension. Keep SD-05 open through actual evidence/dispositions; SD-06 follows only after acceptance of the appropriate feasibility outcome. No final stack, application scaffold, production dependency, CI, additional agent/automation or gate approval.
 
 ### FS-01 execution authorization
 
@@ -578,3 +578,33 @@ No executable FS or documentary DR result asserted. Record each ID's authorizati
 | Reproducibility and handoff | Preserve sanitized decision-critical inputs, settings, source description, versions/lockfile, commands, raw observations, hash and limitations; do not discard fixture if evidence cannot reproduce results, obtain owner disposition first. Return evidence package for review and record its disposition separately; no automatic code promotion or next-spike authorization. |
 
 SD-05 and F-01 remain open; G3/G4 pending. This authorization does not select a production stack or authorize DR-01, FS-02, FS-03 or FS-04 execution.
+
+
+### FS-01 — Owner disposition and evidence registration (2026-12-26)
+
+**Decision:** The owner accepts the reported FS-01 outcome **supported with bounded limitations** for its narrow static-delivery/authoring screening question. The owner supplied an execution report and terminal SHA-256 result. These are owner-provided local observations, not an independent audit of the private archive or production qualification. Execution was performed in a disposable workspace outside the portfolio repository at synchronized commit `616db93`; the report records a clean worktree afterward, no production implementation and a 120-minute ceiling respected (approximately 10 minutes estimated active effort).
+
+**Reproducibility preservation:** Owner reports copying the complete `FS-01.zip` package to a private durable local research-evidence directory `~/Documents/Miktos-Research-Evidence/FS-01/FS-01.zip`, with SHA-256 verified by the owner's terminal as `640fa4af16da815ba58efacf4e053cfda7a102f7f821fe3031c54f6302d6d645`. The archive is **not committed to this public repository**; a local copy is not externally retrievable evidence. Preserve this archive and its source, scripts, raw runs, reports and reconstruction instructions for later independent reproduction; assess secondary backup if needed before deleting the temporary workspace. The absolute local `file://` links in the supplied report are not portable repository links.
+
+| Dimension | Owner-reported observation / limit |
+| --- | --- |
+| Equivalent fixture scope | Four synthetic static documents with ordinary navigation and selectively loaded inert script; both plain HTML and Astro static passed direct entry, reload, Back, keyboard access, JavaScript-disabled and optional-script-503 screens in tested Chrome. |
+| Loading | 40/40 combined LCP/CLS observations met the bounded screen across the two candidates, two routes and desktop/constrained-emulation profiles; small synthetic payload, not completed-site Core Web Vitals qualification. |
+| Interaction | 20/20 native disclosure input-to-visible **proxy** observations met the 200 ms criterion; not field INP or a verified physical display measurement. |
+| Delivered resources | Both fixtures produced identical normalized static output: 2,516 bytes across all generated assets; no evidence of Astro's intrinsic performance superiority. |
+| Maintainability | Shared navigation change required four source edit locations for deliberately duplicated plain HTML versus one Astro shared-layout location; a demonstrated fixture-level change-propagation benefit, not measured total development effort. |
+| Tooling trade-off | Plain HTML used no installed application dependencies; Astro 7.5.3 reported 188 installed package entries and approximately 165 MiB installed footprint; licensing was inventoried but not fully audited. |
+| Resource lifecycle | Ten navigation cycles produced identical sampled sequences; continuous peaks and leak absence not established. |
+| Unverified | Safari automated screen, physical mobile, stable Firefox/Edge, actual production assets, full accessibility, real-network delivery, continuous resource peaks, and actual site release/deployment. |
+
+**Architectural implication:** Retain prebuilt multi-page delivery with ordinary links and selective enhancement as the preferred direction. Retain Astro as the **leading authoring candidate** given its fixture-level shared-layout maintainability benefit without extra delivered bytes; plain HTML remains a viable minimum-overhead option. No separate Vite comparison or SPA escalation is justified by FS-01 evidence alone. No final technology choice, dependency installation in the production repository, G3/G4 gate outcome or implementation authorization follows from this disposition.
+
+**Risks carried forward:** F-01 session origin/isolation and restoration remain open for DR-01/FS-02. The evidence does not qualify NFR-03–06 across full supported devices, real assets or lifecycle conditions. DR-01 must examine host-origin boundaries, privacy/logging and cost conditions; its findings cannot be inferred from loopback tests.
+
+### DR-01 — Preparation authorization (2026-12-26)
+
+**Owner authorization:** Prepare the existing bounded documentary study; **do not execute or claim results yet**. The agreed research ceiling remains **1 active hour** subject to separate execution authorization. The minimum decision-changing comparison is GitHub Pages versus Cloudflare Pages static delivery, specifically whether a practical proposed site URL/origin satisfies the isolation assumptions needed for FS-02 without unjustified cost or operational burden.
+
+Prepare a concise source-first investigation matrix covering: intended project/custom-domain origin and same-origin sibling-path exposure; HTTPS and static deep-link/subpath behaviour; hosting build/preview and authorized release/rollback practices; provider logs and privacy boundaries; current free/paid quotas and terms; relevant dependency and publication obligations; itemized CAD recurring/one-time operating and maintenance costs with uncertainty, proposed owner ceiling and review triggers. Use current primary provider documentation at execution time; cite consulted versions/dates and distinguish documented capability from a verified deployment. Do not assume a shared path isolates browser storage. Stop and mark inconclusive rather than invent host guarantees, unsupported prices or account entitlement.
+
+**Boundaries:** Documentary research only. No account access changes, deployments, purchases, domain registration, network experiments with visitor data, new automation, application dependencies or production implementation. Return a proposed exact DR-01 execution question, evidence criteria, current source list and exit conditions for separate owner authorization. FS-02 and later investigations remain unauthorized. SD-05 and F-01 remain open; G3/G4 pending.

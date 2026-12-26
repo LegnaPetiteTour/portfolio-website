@@ -24,7 +24,7 @@ Present engineering work through a distinctive, accessible experience that leads
 **Phase III activity SD-02:** Accepted 2026-12-25 as investigation direction — [architectural alternatives and technology evaluation](technical-design.md#sd-02--architectural-alternatives-and-technology-evaluation); F-01 feasibility risk retained.  
 **Phase III activity SD-03:** Accepted 2026-12-25 — [domain, behavioural and data modelling v0.4](technical-design.md#sd-03--domain-behavioural-and-data-modelling); F-01 remains open.  
 **Phase III activity SD-04:** Accepted 2026-12-25 — [responsibilities, interfaces and lifecycle v0.5](technical-design.md#sd-04--responsibilities-interfaces-and-lifecycle); F-01 remains open.  
-**Phase III activity SD-05:** [Bounded feasibility plan v0.6 accepted in principle](technical-design.md#sd-05--bounded-feasibility-planning-and-investigation) — 2026-12-25; SD-05 remains open, evidence and dispositions pending. FS-01 alone is authorized within its [bounded execution envelope](technical-design.md#fs-01-execution-authorization); no production implementation authorized.
+**Phase III activity SD-05:** [Bounded feasibility plan v0.6 accepted in principle](technical-design.md#sd-05--bounded-feasibility-planning-and-investigation) — 2026-12-25. [FS-01 accepted with bounded limitations](technical-design.md#fs-01--owner-disposition-and-evidence-registration-2026-12-26) by the owner on 2026-12-26; complete evidence archive preserved privately and hash verified by owner. [DR-01 preparation authorized](technical-design.md#dr-01--preparation-authorization-2026-12-26); execution and further investigations remain separately controlled. SD-05 and F-01 remain open; no production stack or implementation approved.
 
 | Decision gate | Status |
 | --- | --- |
@@ -33,7 +33,7 @@ Present engineering work through a distinctive, accessible experience that leads
 | G3 — System design and verification plan | Pending |
 | G4 — Implementation and qualification | Pending |
 
-**Next step:** Synchronize the clean local checkout by fast-forward only, then execute the separately authorized FS-01 fixture in an isolated temporary workspace (2 h maximum); preserve evidence and return for disposition before advancing. Follow the accepted sequence FS-01 → DR-01 → FS-02 → FS-03 → conditional FS-04, with separate authorization for each executable spike. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
+**Next step:** Prepare the bounded DR-01 documentary investigation (GitHub Pages versus Cloudflare Pages: origin isolation, delivery, privacy, cost and constraints), then seek separate owner authorization before executing that research. FS-01 is accepted; retain its private evidence archive. Follow the accepted remaining sequence DR-01 → FS-02 → FS-03 → conditional FS-04, with separate authorizations. Keep F-01 open and all architecture/technology selection subject to G3. Keep F-01 open and architecture/technology selection subject to G3. Evaluate the Phase III sequence and quality-control strategy in the roadmap before technical commitments. See the [delivery roadmap](roadmap.md) for the governance pilot evidence and limitations.
 
 ## Development approach
 
